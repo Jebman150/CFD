@@ -1,0 +1,1644 @@
+2026-11-02T23:47:00.047723Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [100, 100]
+2026-11-02T23:47:00.047977Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:47:00.048062Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:47:00.048103Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:47:00.048122Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:47:00.048233Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:47:00.048261Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:47:00.048286Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:47:00.048314Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:47:00.048335Z DEBUG engine::state::fields: Dimensions: [101, 100]
+2026-11-02T23:47:00.048397Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:47:00.048427Z DEBUG engine::state::fields: Dimensions: [100, 101]
+2026-11-02T23:47:00.048483Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:47:00.048513Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:47:00.048529Z DEBUG engine::state:  - U Size:        [101, 100]
+2026-11-02T23:47:00.048556Z DEBUG engine::state:  - V Size:        [100, 101]
+2026-11-02T23:47:00.048581Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:47:00.048603Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:47:00.048630Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:47:00.048648Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:47:00.048674Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:47:00.048690Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:47:00.048760Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:47:00.048791Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-02T23:47:00.048810Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:47:00.048833Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:47:00.048882Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-02T23:47:00.051056Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:47:00.051120Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:47:00.069847Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:47:00.070189Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.070272Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.070338Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.070392Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.070450Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.070511Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.070568Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.070629Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.070687Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.070746Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.070805Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.070897Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.070954Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.071006Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.071061Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.071117Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.071176Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.071236Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.071314Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.071371Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.071424Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.071476Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.071533Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.071587Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.071638Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.071695Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.071754Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.071833Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.071904Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.071958Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.072031Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.072085Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.072141Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.072193Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.072251Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.072311Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.072374Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.072431Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.072491Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.072548Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.072606Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.072670Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.072733Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.072802Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.072875Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.072941Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.073004Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.073087Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.073145Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.073213Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.073288Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.073357Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.073433Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.073503Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.073603Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.073671Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.073736Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.073801Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.073892Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.073964Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.074038Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.074107Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.074179Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.074250Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.074323Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.074401Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.074474Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.074546Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.074622Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.074718Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.074789Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.074856Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.074939Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.075007Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.075077Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.075151Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.075250Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.075323Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.075390Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.075458Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.075536Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.075618Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.075696Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.075769Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.075847Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.075939Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.076012Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.076088Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.076185Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.076255Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.076320Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.076387Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.076462Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.076541Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.076606Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.076690Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.076767Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.076828Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.076899Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.076958Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.077019Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.077079Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.077140Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.077201Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.077260Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.077320Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.077386Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.077446Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.077505Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.077569Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.077632Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.077690Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.077753Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.077811Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.077880Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.077935Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.077994Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.078056Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.078116Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.078177Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.078243Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.078303Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.078367Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.078424Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.078478Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.078535Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.078590Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.078647Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.078801Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.078887Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.078953Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079008Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079064Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079116Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079173Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079230Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079289Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079346Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079394Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079450Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079487Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079521Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079557Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079593Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079629Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079662Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079700Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079736Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079771Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079806Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079841Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079898Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.079936Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.079972Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080009Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080045Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080081Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080114Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080149Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080185Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080222Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080257Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080294Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080330Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080369Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080403Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080441Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080478Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080514Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080550Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080585Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080621Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080657Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080692Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080727Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080762Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080798Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080833Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080885Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.080923Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.080959Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.081001Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.081038Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.081073Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.081121Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.081179Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.081232Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.081283Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.081328Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.081376Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.081417Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.081463Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.081507Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.081550Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.081593Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.081636Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.081680Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.081723Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.081765Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:00.081808Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:00.165567Z DEBUG engine::engine: Done
+2026-11-02T23:47:54.058098Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [100, 100]
+2026-11-02T23:47:54.058244Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:47:54.058292Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:47:54.058317Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:47:54.058327Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:47:54.058408Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:47:54.058420Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:47:54.058432Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:47:54.058441Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:47:54.058448Z DEBUG engine::state::fields: Dimensions: [101, 100]
+2026-11-02T23:47:54.058473Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:47:54.058485Z DEBUG engine::state::fields: Dimensions: [100, 101]
+2026-11-02T23:47:54.058504Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:47:54.058516Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:47:54.058525Z DEBUG engine::state:  - U Size:        [101, 100]
+2026-11-02T23:47:54.058533Z DEBUG engine::state:  - V Size:        [100, 101]
+2026-11-02T23:47:54.058542Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:47:54.058557Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:47:54.058567Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:47:54.058574Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:47:54.058583Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:47:54.058590Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:47:54.058619Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:47:54.058631Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-02T23:47:54.058638Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:47:54.058648Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:47:54.058657Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-02T23:47:54.059431Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:47:54.059455Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:47:54.066603Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:47:54.066828Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.066879Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.066901Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.066928Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.066960Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.067004Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.067517Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.067559Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.067609Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.067648Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.067682Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.067716Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.067752Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.067786Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.067819Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.067847Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.067891Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.067926Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.067960Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.067993Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068027Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068060Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068094Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068127Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068160Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068194Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068227Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068258Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068287Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068320Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068355Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068398Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068432Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068464Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068495Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068530Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068563Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068596Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068628Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068658Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068703Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068737Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068769Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068800Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068834Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068877Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.068913Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.068969Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069006Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069041Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069077Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069115Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069150Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069184Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069218Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069256Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069291Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069330Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069362Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069395Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069429Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069463Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069498Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069531Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069563Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069595Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069626Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069662Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069697Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069731Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069766Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069801Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069839Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069878Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069915Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.069949Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.069983Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070024Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070060Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070101Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070136Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070189Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070225Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070259Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070292Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070324Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070358Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070387Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070435Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070470Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070506Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070539Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070573Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070606Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070643Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070679Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070720Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070754Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070789Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070821Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070854Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070901Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.070936Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.070969Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071001Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071033Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071065Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071097Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071127Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071164Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071206Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071248Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071284Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071332Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071371Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071404Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071438Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071470Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071503Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071536Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071568Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071600Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071630Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071667Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071717Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071748Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071784Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071819Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071898Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.071950Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.071985Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072016Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072047Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072082Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072118Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072161Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072206Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072240Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072282Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072315Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072350Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072397Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072430Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072472Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072504Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072549Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072582Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072618Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072656Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072697Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072739Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072772Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072809Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072845Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072906Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.072943Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.072980Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073018Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073059Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073095Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073136Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073173Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073220Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073253Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073284Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073329Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073366Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073405Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073440Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073483Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073520Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073557Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073600Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073637Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073675Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073712Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073761Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073794Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073825Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073874Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073914Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.073951Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.073991Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.074027Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.074071Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.074107Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.074146Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.074195Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.074229Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.074260Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.074301Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.074337Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.074375Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.074423Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.074457Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.074488Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.074520Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.074557Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.074596Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:47:54.074631Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:47:54.177507Z DEBUG engine::engine: Done
+2026-11-02T23:48:51.957176Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [100, 100]
+2026-11-02T23:48:51.957371Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:48:51.957448Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:48:51.957500Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:48:51.957517Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:48:51.957593Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:48:51.957613Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:48:51.957626Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:48:51.957638Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:48:51.957647Z DEBUG engine::state::fields: Dimensions: [101, 100]
+2026-11-02T23:48:51.957686Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:48:51.957704Z DEBUG engine::state::fields: Dimensions: [100, 101]
+2026-11-02T23:48:51.957742Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:48:51.957762Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:48:51.957773Z DEBUG engine::state:  - U Size:        [101, 100]
+2026-11-02T23:48:51.957787Z DEBUG engine::state:  - V Size:        [100, 101]
+2026-11-02T23:48:51.957804Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:48:51.957819Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:48:51.957833Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:48:51.957846Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:48:51.957882Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:48:51.957895Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:48:51.957941Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:48:51.957960Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-02T23:48:51.957970Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:48:51.957983Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:48:51.957999Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-02T23:48:51.975358Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:48:51.975451Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:48:51.986115Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:48:51.986308Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.986349Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.986379Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.986409Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.986441Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.986476Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.986508Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.986540Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.986578Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.986614Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.986638Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.986691Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.986722Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.986754Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.986789Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.986831Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.986870Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.986902Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.986931Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.986959Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.986994Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987027Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987056Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987081Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987108Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987143Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987179Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987214Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987253Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987288Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987321Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987355Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987389Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987420Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987456Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987487Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987525Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987558Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987588Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987614Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987647Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987682Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987719Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987749Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987778Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987808Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987842Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987894Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987931Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.987963Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.987995Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988028Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988059Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988089Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988140Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988172Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988203Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988234Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988270Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988302Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988333Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988373Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988405Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988440Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988493Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988527Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988572Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988603Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988632Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988661Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988690Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988738Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988773Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988802Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988831Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988866Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988900Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.988929Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.988959Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989020Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989079Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989113Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989145Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989186Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989217Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989247Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989276Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989306Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989338Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989369Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989399Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989429Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989455Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989485Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989532Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989570Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989602Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989631Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989662Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989709Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989744Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989782Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989817Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989851Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989893Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.989927Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.989960Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990001Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990034Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990065Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990101Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990133Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990162Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990208Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990244Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990279Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990313Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990363Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990411Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990451Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990483Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990515Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990546Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990580Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990611Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990640Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990668Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990697Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990751Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990784Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990835Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990879Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990914Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.990946Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.990979Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991011Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991045Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991077Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991105Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991136Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991167Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991197Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991228Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991257Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991286Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991329Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991362Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991395Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991439Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991465Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991489Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991523Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991572Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991616Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991652Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991697Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991731Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991775Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991810Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991842Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991892Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991925Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.991956Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.991987Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992014Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992045Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992089Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992123Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992154Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992183Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992213Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992242Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992270Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992296Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992327Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992355Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992384Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992416Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992448Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992479Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992510Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992543Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992576Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992612Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992649Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992686Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992723Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992755Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992788Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992819Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992872Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992906Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.992943Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.992979Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.993013Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.993052Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.993099Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.993130Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:51.993162Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:51.993202Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:52.080216Z DEBUG engine::engine: Done
+2026-11-02T23:48:58.693416Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [100, 100]
+2026-11-02T23:48:58.693592Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:48:58.693655Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:48:58.693688Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:48:58.693701Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:48:58.693753Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:48:58.693770Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:48:58.693783Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:48:58.693796Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:48:58.693806Z DEBUG engine::state::fields: Dimensions: [101, 100]
+2026-11-02T23:48:58.693843Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:48:58.693858Z DEBUG engine::state::fields: Dimensions: [100, 101]
+2026-11-02T23:48:58.693908Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:48:58.693922Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:48:58.693934Z DEBUG engine::state:  - U Size:        [101, 100]
+2026-11-02T23:48:58.693945Z DEBUG engine::state:  - V Size:        [100, 101]
+2026-11-02T23:48:58.693957Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:48:58.693971Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:48:58.693986Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:48:58.693999Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:48:58.694013Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:48:58.694024Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:48:58.694063Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:48:58.694080Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-02T23:48:58.694092Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:48:58.694102Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:48:58.694119Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-02T23:48:58.703998Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:48:58.704133Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:48:58.715225Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:48:58.715429Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.715471Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.715506Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.715541Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.715576Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.715610Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.715650Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.715700Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.715736Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.715768Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.715803Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.715838Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.715882Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.715924Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.715960Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.715994Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716030Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716064Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716098Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716133Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716170Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716206Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716241Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716292Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716328Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716363Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716397Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716429Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716465Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716503Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716536Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716571Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716607Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716644Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716679Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716714Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716748Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716782Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716821Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716856Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716901Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.716936Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.716986Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717021Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717055Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717097Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717133Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717168Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717205Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717240Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717276Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717313Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717350Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717387Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717421Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717457Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717487Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717518Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717550Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717582Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717619Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717654Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717690Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717729Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717766Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717802Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717838Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717883Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717928Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.717960Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.717995Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718031Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718066Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718102Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718148Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718181Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718211Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718246Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718282Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718318Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718366Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718403Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718440Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718472Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718508Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718539Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718576Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718611Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718645Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718680Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718720Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718760Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718792Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718828Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718885Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718921Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.718954Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.718985Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719018Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719053Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719093Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719132Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719169Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719217Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719252Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719283Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719315Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719353Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719390Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719425Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719475Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719511Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719544Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719577Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719609Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719640Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719670Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719708Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719743Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719778Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719827Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719870Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719902Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.719945Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.719978Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720013Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720048Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720082Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720144Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720181Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720218Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720253Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720289Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720328Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720365Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720411Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720443Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720481Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720517Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720552Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720588Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720627Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720661Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720706Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720739Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720782Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720819Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720854Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720900Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.720940Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.720977Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721013Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721060Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721093Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721123Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721159Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721199Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721235Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721282Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721321Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721373Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721413Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721448Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721475Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721503Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721531Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721558Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721586Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721617Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721645Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721674Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721707Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721736Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721766Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721792Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721817Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721845Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721883Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721913Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721941Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.721968Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.721996Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.722023Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.722061Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.722091Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.722119Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.722151Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.722180Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.722208Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.722237Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.722266Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.722295Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.722330Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.722359Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.722393Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.722424Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.722457Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.722488Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.722517Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:48:58.722549Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:48:58.799023Z DEBUG engine::engine: Done
+2026-11-02T23:49:04.815120Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [100, 100]
+2026-11-02T23:49:04.815311Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:49:04.815374Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:49:04.815403Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:49:04.815417Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:49:04.815485Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:49:04.815499Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:49:04.815508Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:49:04.815518Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:49:04.815530Z DEBUG engine::state::fields: Dimensions: [101, 100]
+2026-11-02T23:49:04.815555Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:49:04.815567Z DEBUG engine::state::fields: Dimensions: [100, 101]
+2026-11-02T23:49:04.815590Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:49:04.815604Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:49:04.815612Z DEBUG engine::state:  - U Size:        [101, 100]
+2026-11-02T23:49:04.815635Z DEBUG engine::state:  - V Size:        [100, 101]
+2026-11-02T23:49:04.815650Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:49:04.815663Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:49:04.815676Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:49:04.815689Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:49:04.815700Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:49:04.815711Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:49:04.815746Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:49:04.815759Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-02T23:49:04.815766Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:49:04.815776Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:49:04.815789Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-02T23:49:04.816790Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:49:04.816821Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:49:04.824231Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:49:04.824361Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824391Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824416Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824439Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824463Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824486Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824518Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824541Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824560Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824580Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824600Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824621Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824642Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824674Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824697Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824718Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824737Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824757Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824776Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824794Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824811Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824828Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824845Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824866Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824887Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824904Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824926Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.824950Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.824972Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825008Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825027Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825047Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825070Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825086Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825108Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825130Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825150Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825168Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825188Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825208Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825224Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825242Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825267Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825288Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825307Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825326Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825346Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825362Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825379Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825395Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825412Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825429Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825445Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825463Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825479Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825496Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825512Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825528Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825545Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825561Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825578Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825594Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825610Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825625Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825641Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825657Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825674Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825691Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825706Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825723Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825739Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825756Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825772Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825788Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825804Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825821Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825843Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825876Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825897Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825913Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825930Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825946Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825963Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.825978Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.825995Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826011Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826028Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826043Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826059Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826075Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826096Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826112Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826134Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826153Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826170Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826186Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826203Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826220Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826236Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826251Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826268Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826284Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826301Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826317Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826334Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826350Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826367Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826383Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826400Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826417Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826433Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826450Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826466Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826484Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826499Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826517Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826534Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826551Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826569Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826585Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826601Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826618Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826640Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826658Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826678Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826693Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826711Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826730Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826772Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826791Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826808Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826825Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826847Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826872Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826894Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826910Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826928Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826944Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826962Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.826980Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.826996Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827018Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827036Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827052Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827069Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827087Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827104Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827122Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827139Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827164Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827181Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827199Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827216Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827234Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827251Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827270Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827286Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827307Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827323Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827341Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827358Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827375Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827395Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827411Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827434Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827452Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827470Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827486Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827508Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827524Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827543Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827559Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827580Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827595Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827613Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827633Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827649Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827669Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827685Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827707Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827725Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827745Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827761Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827781Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827796Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827813Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827831Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827847Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827874Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827890Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827908Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827929Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827944Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827962Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.827980Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.827996Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.828013Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.828030Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.828047Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:49:04.828064Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:49:04.905555Z DEBUG engine::engine: Done
+2026-11-02T23:51:00.070637Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [100, 100]
+2026-11-02T23:51:00.070847Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:51:00.070921Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:51:00.070958Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:51:00.070967Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:51:00.071052Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:51:00.071064Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:51:00.071073Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:51:00.071080Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:51:00.071087Z DEBUG engine::state::fields: Dimensions: [101, 100]
+2026-11-02T23:51:00.071110Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:51:00.071119Z DEBUG engine::state::fields: Dimensions: [100, 101]
+2026-11-02T23:51:00.071139Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:51:00.071149Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:51:00.071157Z DEBUG engine::state:  - U Size:        [101, 100]
+2026-11-02T23:51:00.071164Z DEBUG engine::state:  - V Size:        [100, 101]
+2026-11-02T23:51:00.071174Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:51:00.071182Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:51:00.071192Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:51:00.071201Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:51:00.071210Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:51:00.071216Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:51:00.071247Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:51:00.071258Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-02T23:51:00.071264Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:51:00.071270Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:51:00.071279Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-02T23:51:00.096555Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:51:00.096646Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:51:00.104734Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:51:00.104899Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.104932Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.104960Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.104985Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105005Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105027Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105049Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105075Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105095Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105116Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105137Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105158Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105179Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105200Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105229Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105248Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105271Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105295Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105319Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105337Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105356Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105377Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105403Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105420Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105440Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105462Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105486Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105504Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105523Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105549Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105574Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105592Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105612Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105634Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105659Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105677Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105696Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105718Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105743Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105760Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105780Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105802Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105827Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105844Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105871Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105896Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105920Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105937Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105957Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.105976Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.105995Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106017Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106042Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106060Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106079Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106098Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106116Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106138Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106162Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106180Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106205Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106230Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106247Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106266Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106285Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106307Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106329Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106353Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106371Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106389Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106408Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106427Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106449Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106473Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106490Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106510Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106528Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106547Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106569Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106592Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106609Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106632Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106655Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106679Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106697Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106716Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106734Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106753Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106775Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106799Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106816Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106835Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106854Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106883Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106902Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106921Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106948Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.106973Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.106995Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107015Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107038Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107057Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107079Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107100Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107119Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107135Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107159Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107177Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107194Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107213Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107232Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107253Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107274Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107295Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107316Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107335Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107356Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107376Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107395Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107417Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107436Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107452Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107470Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107486Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107504Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107524Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107544Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107564Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107606Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107628Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107647Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107668Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107689Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107709Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107726Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107746Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107770Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107791Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107812Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107833Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107855Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107886Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107907Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107928Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107947Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.107966Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.107988Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108009Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108029Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108051Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108070Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108090Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108115Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108135Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108157Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108178Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108204Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108226Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108249Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108273Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108298Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108318Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108339Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108359Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108380Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108401Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108418Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108439Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108459Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108485Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108509Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108540Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108567Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108587Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108610Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108632Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108656Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108680Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108704Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108726Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108747Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108767Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108789Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108810Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108834Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108856Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108895Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108919Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108939Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.108960Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.108981Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.109003Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.109022Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.109045Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.109067Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.109091Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.109116Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.109140Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.109171Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:51:00.109195Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:51:00.155382Z DEBUG engine::engine: Done
+2026-11-02T23:52:17.454497Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [100, 100]
+2026-11-02T23:52:17.454672Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:52:17.454739Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:52:17.454772Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:52:17.454786Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:52:17.454892Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:52:17.454914Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:52:17.454929Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:52:17.454942Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:52:17.454952Z DEBUG engine::state::fields: Dimensions: [101, 100]
+2026-11-02T23:52:17.454993Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-02T23:52:17.455010Z DEBUG engine::state::fields: Dimensions: [100, 101]
+2026-11-02T23:52:17.455045Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:52:17.455061Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:52:17.455073Z DEBUG engine::state:  - U Size:        [101, 100]
+2026-11-02T23:52:17.455084Z DEBUG engine::state:  - V Size:        [100, 101]
+2026-11-02T23:52:17.455098Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:52:17.455113Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:52:17.455130Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:52:17.455146Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:52:17.455159Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-02T23:52:17.455171Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-02T23:52:17.455213Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:52:17.455230Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-02T23:52:17.455241Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-02T23:52:17.455255Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:52:17.455273Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-02T23:52:17.504895Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:52:17.504993Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:52:17.524772Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:52:17.524991Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525034Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525065Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525102Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525156Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525195Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525227Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525256Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525307Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525349Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525398Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525438Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525471Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525500Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525530Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525629Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525674Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525710Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525771Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525824Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525858Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.525927Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.525970Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526019Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.526059Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526095Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.526122Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526160Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.526193Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526233Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.526271Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526341Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.526387Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526421Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.526452Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526495Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.526573Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526639Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.526680Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526742Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.526802Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526856Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.526899Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.526936Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527020Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527049Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527083Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527109Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527139Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527162Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527190Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527214Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527244Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527273Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527300Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527324Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527358Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527384Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527407Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527430Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527463Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527492Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527517Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527577Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527620Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527663Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527703Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527740Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527823Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527869Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527912Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.527952Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.527986Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528024Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528063Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528095Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528132Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528232Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528309Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528352Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528413Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528455Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528496Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528536Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528573Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528604Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528645Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528676Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528711Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528747Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528793Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528881Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528921Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.528956Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.528989Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529023Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529055Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529086Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529118Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529189Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529246Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529275Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529302Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529327Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529361Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529393Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529421Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529446Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529476Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529511Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529549Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529616Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529657Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529709Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529752Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529825Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529883Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529914Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.529953Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.529984Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530017Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530040Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530079Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530102Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530123Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530146Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530172Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530202Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530260Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530290Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530313Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530417Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530452Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530494Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530521Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530546Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530606Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530636Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530694Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530732Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530784Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530819Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530869Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530917Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.530968Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.530994Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531019Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531048Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531076Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531101Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531129Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531153Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531177Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531204Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531230Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531255Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531280Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531318Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531343Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531371Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531400Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531425Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531448Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531480Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531504Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531531Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531563Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531593Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531619Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531666Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531711Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531749Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531775Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531808Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531850Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531894Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.531954Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.531999Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.532043Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.532091Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.532127Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.532226Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.532274Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.532311Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.532354Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.532509Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.532572Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.532619Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.532661Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.532706Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.532754Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.532803Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.532854Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.532928Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.533129Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.533178Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.533223Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.533256Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.533283Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.533316Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.971716Z DEBUG engine::engine: Done
+2026-11-03T13:38:04.714415Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [100, 100]
+2026-11-03T13:38:04.717429Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T13:38:04.717520Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T13:38:04.717562Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-03T13:38:04.717576Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-03T13:38:04.717642Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T13:38:04.717661Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T13:38:04.717676Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-03T13:38:04.717692Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-03T13:38:04.717704Z DEBUG engine::state::fields: Dimensions: [101, 100]
+2026-11-03T13:38:04.717741Z DEBUG engine::state::fields: Creating field with 10100 elements
+2026-11-03T13:38:04.717758Z DEBUG engine::state::fields: Dimensions: [100, 101]
+2026-11-03T13:38:04.717790Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T13:38:04.717818Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T13:38:04.717831Z DEBUG engine::state:  - U Size:        [101, 100]
+2026-11-03T13:38:04.717843Z DEBUG engine::state:  - V Size:        [100, 101]
+2026-11-03T13:38:04.717858Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T13:38:04.717871Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T13:38:04.717884Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T13:38:04.717899Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T13:38:04.717913Z DEBUG engine::state::fields: Creating field with 10000 elements
+2026-11-03T13:38:04.717925Z DEBUG engine::state::fields: Dimensions: [100, 100]
+2026-11-03T13:38:04.717973Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T13:38:04.717990Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T13:38:04.718001Z DEBUG engine::state:  - Size:        [100, 100]
+2026-11-03T13:38:04.718014Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T13:38:04.718030Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 

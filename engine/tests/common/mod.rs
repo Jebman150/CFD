@@ -12,6 +12,7 @@ use pollster::FutureExt;
 use tracing_subscriber::Layer;
 use tracing_subscriber::layer::SubscriberExt;
 
+pub mod manufactured_init;
 pub mod random_init;
 pub mod assertions;
 
@@ -38,8 +39,8 @@ pub fn setup_minimal_grid(
         ParamID
     )> {
     let mut state = setup_empty_grid(gpu_context)?;
-    let pressure_field = state.add_scalar_field(SIUnitDimensions::PRESSURE, size);
-    let velocity_field = state.add_scattered_vector_field(SIUnitDimensions::VELOCITY, size);
+    let pressure_field = state.add_scalar_field("Pressure", SIUnitDimensions::PRESSURE, size);
+    let velocity_field = state.add_scattered_vector_field("Velocity", SIUnitDimensions::VELOCITY, size);
 
     let params = state.parameter_mut();
     let grid_size_x = params.register_u32(size[0] as u32, SIUnitDimensions::NO_UNIT);

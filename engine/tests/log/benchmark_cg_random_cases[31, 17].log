@@ -1,0 +1,1512 @@
+2026-11-03T18:38:55.106962Z  INFO integration_test::kernels::conjugate_gradient: Benchmarking conjugate gradient kernel for case [31, 17], seed 789
+2026-11-03T18:38:55.107125Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T18:38:55.107228Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T18:38:55.107278Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:38:55.107299Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:38:55.107372Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T18:38:55.107397Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T18:38:55.107416Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:38:55.107437Z DEBUG engine::state::fields: Creating field with 544 elements
+2026-11-03T18:38:55.107455Z DEBUG engine::state::fields: Dimensions: [32, 17]
+2026-11-03T18:38:55.107520Z DEBUG engine::state::fields: Creating field with 558 elements
+2026-11-03T18:38:55.107545Z DEBUG engine::state::fields: Dimensions: [31, 18]
+2026-11-03T18:38:55.107597Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T18:38:55.107620Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T18:38:55.107637Z DEBUG engine::state:  - U Size:        [32, 17]
+2026-11-03T18:38:55.107656Z DEBUG engine::state:  - V Size:        [31, 18]
+2026-11-03T18:38:55.107677Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T18:38:55.107699Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T18:38:55.107723Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T18:38:55.107746Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T18:38:55.107766Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:38:55.107785Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:38:55.107850Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T18:38:55.107872Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T18:38:55.107887Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:38:55.107906Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:38:55.107925Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:38:55.107978Z DEBUG engine::state: Inserted new scalar field with id 2
+2026-11-03T18:38:55.107999Z DEBUG engine::state:  - SI Units:    
+2026-11-03T18:38:55.108014Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:38:55.108034Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T18:38:55.108060Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T18:38:55.108513Z DEBUG engine::engine: Validating engine...
+2026-11-03T18:38:55.108566Z DEBUG engine::engine: Validation successfull!
+2026-11-03T18:38:55.180603Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:55.600038Z DEBUG engine::engine: Done
+2026-11-03T18:38:55.600099Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.133251Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.133315Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.217542Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.217606Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.299061Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.299136Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.377002Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.377068Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.454767Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.454828Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.534592Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.534667Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.605612Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.605679Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.683984Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.684047Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.762554Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.762625Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.839619Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.839687Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:56.924938Z DEBUG engine::engine: Done
+2026-11-03T18:38:56.925003Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.005572Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.005645Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.092567Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.092656Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.165377Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.165454Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.255864Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.255933Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.338867Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.338944Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.415660Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.415732Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.497313Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.497384Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.590292Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.590361Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.674246Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.674320Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.747591Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.747660Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.811266Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.811332Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.886605Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.886673Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.943183Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.943251Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:57.996154Z DEBUG engine::engine: Done
+2026-11-03T18:38:57.996221Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.053545Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.053608Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.105761Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.105827Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.161656Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.161739Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.221625Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.221692Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.282430Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.282508Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.336883Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.336945Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.401753Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.401814Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.456960Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.457030Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.521984Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.522050Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.574365Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.574426Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.638077Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.638141Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.689806Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.689873Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.746346Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.746408Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.805776Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.805840Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.867435Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.867513Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.922183Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.922247Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:58.985891Z DEBUG engine::engine: Done
+2026-11-03T18:38:58.985955Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.054237Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.054307Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.109610Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.109675Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.162305Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.162373Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.220040Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.220106Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.274297Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.274365Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.332056Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.332136Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.398621Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.398679Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.456472Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.456548Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.508728Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.508792Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.566477Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.566550Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.621693Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.621769Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.688786Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.688851Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.742146Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.742223Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.802659Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.802724Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.855394Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.855457Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.924147Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.924213Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:38:59.975900Z DEBUG engine::engine: Done
+2026-11-03T18:38:59.975965Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.032764Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.032836Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.093273Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.093339Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.166246Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.166310Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.217625Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.217693Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.274251Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.274316Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.334417Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.334484Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.396158Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.396237Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.450549Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.450624Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.515324Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.515390Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.583295Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.583364Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.640126Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.640196Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.693174Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.693258Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.749892Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.749953Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.803279Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.803350Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.859942Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.860007Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.924588Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.924655Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:00.982744Z DEBUG engine::engine: Done
+2026-11-03T18:39:00.982815Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.035459Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.035537Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.092682Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.092748Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.148532Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.148594Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.216040Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.216106Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.268727Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.268803Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.330732Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.330797Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.386188Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.386252Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.452412Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.452479Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.504912Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.504981Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.562047Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.562105Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.622944Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.623011Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.683093Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.683160Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.737765Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.737846Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.802591Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.802656Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.857878Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.857944Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.922496Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.922599Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:01.980234Z DEBUG engine::engine: Done
+2026-11-03T18:39:01.980302Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:02.043344Z DEBUG engine::engine: Done
+2026-11-03T18:39:02.043420Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:02.099860Z DEBUG engine::engine: Done
+2026-11-03T18:39:02.099944Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:02.153446Z DEBUG engine::engine: Done
+2026-11-03T18:39:02.153531Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:02.213628Z DEBUG engine::engine: Done
+2026-11-03T18:39:02.213703Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:02.273678Z DEBUG engine::engine: Done
+2026-11-03T18:39:02.273742Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:39:02.327269Z DEBUG engine::engine: Done
+2026-11-03T18:39:02.327334Z  INFO integration_test::kernels::conjugate_gradient: Elapsed 7146 ms for case [31, 17]
+2026-11-03T18:40:52.564270Z  INFO integration_test::kernels::conjugate_gradient: Benchmarking conjugate gradient kernel for case [31, 17], seed 789
+2026-11-03T18:40:52.564481Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T18:40:52.564570Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T18:40:52.564607Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:40:52.564621Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:40:52.564685Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T18:40:52.564704Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T18:40:52.564717Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:40:52.564735Z DEBUG engine::state::fields: Creating field with 544 elements
+2026-11-03T18:40:52.564748Z DEBUG engine::state::fields: Dimensions: [32, 17]
+2026-11-03T18:40:52.564784Z DEBUG engine::state::fields: Creating field with 558 elements
+2026-11-03T18:40:52.564799Z DEBUG engine::state::fields: Dimensions: [31, 18]
+2026-11-03T18:40:52.564835Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T18:40:52.564853Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T18:40:52.564865Z DEBUG engine::state:  - U Size:        [32, 17]
+2026-11-03T18:40:52.564878Z DEBUG engine::state:  - V Size:        [31, 18]
+2026-11-03T18:40:52.564903Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T18:40:52.564918Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T18:40:52.564933Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T18:40:52.564947Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T18:40:52.564961Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:40:52.564973Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:40:52.565014Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T18:40:52.565032Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T18:40:52.565044Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:40:52.565056Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:40:52.565066Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:40:52.565099Z DEBUG engine::state: Inserted new scalar field with id 2
+2026-11-03T18:40:52.565115Z DEBUG engine::state:  - SI Units:    
+2026-11-03T18:40:52.565125Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:40:52.565138Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T18:40:52.565155Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T18:40:52.565458Z DEBUG engine::engine: Validating engine...
+2026-11-03T18:40:52.565489Z DEBUG engine::engine: Validation successfull!
+2026-11-03T18:40:52.644992Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.063232Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.085836Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.138261Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.150169Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.242162Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.254288Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.326686Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.338882Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.396258Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.409240Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.496068Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.507957Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.581633Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.594085Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.643036Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.654100Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.703900Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.717910Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.763633Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.774851Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.825489Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.836815Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.899268Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.909928Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:53.956855Z DEBUG engine::engine: Done
+2026-11-03T18:40:53.967725Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.016277Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.027662Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.079396Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.089914Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.143294Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.159157Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.208724Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.219227Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.265291Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.276610Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.322477Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.333704Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.385756Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.398893Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.455372Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.468538Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.516682Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.527905Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.578827Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.594869Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.644200Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.655517Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.707738Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.721248Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.768618Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.779341Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.832900Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.849214Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.895767Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.906885Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:54.958760Z DEBUG engine::engine: Done
+2026-11-03T18:40:54.973103Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.020425Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.031089Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.087753Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.103784Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.150898Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.161936Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.215543Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.229681Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.276022Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.286694Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.331172Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.343700Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.392108Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.402944Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.449696Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.460345Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.508085Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.520089Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.571082Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.583032Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.640106Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.653047Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.700181Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.714084Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.763481Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.775901Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.825269Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.837345Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.895290Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.909523Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:55.955194Z DEBUG engine::engine: Done
+2026-11-03T18:40:55.971806Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.019129Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.031806Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.081251Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.093191Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.148676Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.162459Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.208970Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.225257Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.273254Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.285952Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.335749Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.348405Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.402857Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.417229Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.463367Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.479848Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.526994Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.539954Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.589358Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.601372Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.656843Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.671124Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.716772Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.733243Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.780262Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.793203Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.843045Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.854892Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.909443Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.924141Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:56.972542Z DEBUG engine::engine: Done
+2026-11-03T18:40:56.989137Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.036791Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.049742Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.100304Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.111631Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.161743Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.174112Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.230683Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.245776Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.292153Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.303179Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.353845Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.367708Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.414837Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.425602Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.473035Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.483918Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.529721Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.540472Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.585139Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.596812Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.645987Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.658430Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.709171Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.721366Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.777146Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.791434Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.837148Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.854150Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.901672Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.913867Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:57.963037Z DEBUG engine::engine: Done
+2026-11-03T18:40:57.975034Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.030710Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.044966Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.092011Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.108736Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.157024Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.168636Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.220067Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.232001Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.281414Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.294450Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.352904Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.368973Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.415678Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.426675Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.475287Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.489157Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.538208Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.549025Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.595908Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.607291Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.655743Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.667167Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.723672Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.738299Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.784973Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.797179Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.842485Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.853720Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.899215Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.909834Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:58.955887Z DEBUG engine::engine: Done
+2026-11-03T18:40:58.972173Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:59.019239Z DEBUG engine::engine: Done
+2026-11-03T18:40:59.031651Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:59.083155Z DEBUG engine::engine: Done
+2026-11-03T18:40:59.094388Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:59.143678Z DEBUG engine::engine: Done
+2026-11-03T18:40:59.155737Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:59.212785Z DEBUG engine::engine: Done
+2026-11-03T18:40:59.228772Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:59.274984Z DEBUG engine::engine: Done
+2026-11-03T18:40:59.285716Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:59.335216Z DEBUG engine::engine: Done
+2026-11-03T18:40:59.348450Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:40:59.398512Z DEBUG engine::engine: Done
+2026-11-03T18:40:59.414710Z  INFO integration_test::kernels::conjugate_gradient: Elapsed 67 ms per iteration for case [31, 17]
+2026-11-03T18:45:40.347111Z  INFO integration_test::kernels::conjugate_gradient: Benchmarking conjugate gradient kernel for case [31, 17], seed 789
+2026-11-03T18:45:40.347265Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T18:45:40.347338Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T18:45:40.347388Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:45:40.347404Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:45:40.347466Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T18:45:40.347484Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T18:45:40.347497Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:45:40.347522Z DEBUG engine::state::fields: Creating field with 544 elements
+2026-11-03T18:45:40.347534Z DEBUG engine::state::fields: Dimensions: [32, 17]
+2026-11-03T18:45:40.347572Z DEBUG engine::state::fields: Creating field with 558 elements
+2026-11-03T18:45:40.347589Z DEBUG engine::state::fields: Dimensions: [31, 18]
+2026-11-03T18:45:40.347627Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T18:45:40.347647Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T18:45:40.347660Z DEBUG engine::state:  - U Size:        [32, 17]
+2026-11-03T18:45:40.347672Z DEBUG engine::state:  - V Size:        [31, 18]
+2026-11-03T18:45:40.347686Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T18:45:40.347701Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T18:45:40.347717Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T18:45:40.347733Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T18:45:40.347748Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:45:40.347760Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:45:40.347806Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T18:45:40.347825Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T18:45:40.347835Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:45:40.347848Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:45:40.347861Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:45:40.347897Z DEBUG engine::state: Inserted new scalar field with id 2
+2026-11-03T18:45:40.347914Z DEBUG engine::state:  - SI Units:    
+2026-11-03T18:45:40.347925Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:45:40.347938Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T18:45:40.347955Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T18:45:40.348262Z DEBUG engine::engine: Validating engine...
+2026-11-03T18:45:40.348295Z DEBUG engine::engine: Validation successfull!
+2026-11-03T18:45:40.400193Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.428834Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.429995Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.435485Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.436651Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.441285Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.442254Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.446825Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.447909Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.452304Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.453433Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.459713Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.460947Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.467138Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.468344Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.474971Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.476232Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.482947Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.484264Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.491003Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.492264Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.499447Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.500818Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.507523Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.508885Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.515567Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.516959Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.523716Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.525082Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.531670Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.533048Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.539666Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.541017Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.547507Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.548886Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.555583Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.557259Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.562036Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.564094Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.569149Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.570644Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.575955Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.577266Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.584791Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.586724Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.591445Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.592709Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.597390Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.598488Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.603031Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.604122Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.608576Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.610254Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.614687Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.615797Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.620284Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.621373Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.625769Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.626861Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.632017Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.634230Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.639284Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.641001Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.645454Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.646549Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.651047Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.652128Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.656663Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.657785Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.662791Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.664893Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.669666Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.670833Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.675300Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.676379Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.680997Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.682280Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.687019Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.689406Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.694520Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.696620Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.701043Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.702137Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.706634Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.707738Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.712244Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.713374Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.717931Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.720015Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.724987Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.726696Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.731127Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.732236Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.736701Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.737800Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.742326Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.743460Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.747967Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.749957Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.754987Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.756764Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.761350Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.762425Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.767058Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.768174Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.772853Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.773996Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.778323Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.780182Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.784725Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.785782Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.790308Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.791452Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.795941Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.797130Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.802331Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.804059Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.808577Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.809710Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.814243Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.815353Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.819804Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.821361Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.826085Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.827569Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.832161Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.833285Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.837956Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.839067Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.843693Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.844805Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.850119Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.851831Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.856483Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.857596Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.862284Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.863363Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.868066Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.869573Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.874310Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.875742Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.880766Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.882810Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.887951Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.889605Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.894387Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.895488Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.900229Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.901383Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.905932Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.907028Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.911641Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.912756Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.917474Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.918601Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.923366Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.924514Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.929248Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.930344Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.935642Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.937115Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.942051Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.943154Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.947879Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.949041Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.953613Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.955004Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.959600Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.960714Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.965388Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.966509Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.971235Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.972372Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.977051Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.978587Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.983622Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.985350Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.989982Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.991068Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:40.995756Z DEBUG engine::engine: Done
+2026-11-03T18:45:40.996881Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:41.001742Z DEBUG engine::engine: Done
+2026-11-03T18:45:41.002898Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:41.007399Z DEBUG engine::engine: Done
+2026-11-03T18:45:41.008992Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:41.013494Z DEBUG engine::engine: Done
+2026-11-03T18:45:41.014752Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:41.019356Z DEBUG engine::engine: Done
+2026-11-03T18:45:41.020797Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:41.026100Z DEBUG engine::engine: Done
+2026-11-03T18:45:41.027258Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:41.031667Z DEBUG engine::engine: Done
+2026-11-03T18:45:41.032911Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:41.037207Z DEBUG engine::engine: Done
+2026-11-03T18:45:41.039018Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:41.043297Z DEBUG engine::engine: Done
+2026-11-03T18:45:41.044534Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:41.054179Z DEBUG engine::engine: Done
+2026-11-03T18:45:41.056096Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:45:41.061083Z DEBUG engine::engine: Done
+2026-11-03T18:45:41.062162Z  INFO integration_test::kernels::conjugate_gradient: Elapsed 6 ms per iteration for case [31, 17]
+2026-11-03T18:48:09.332624Z  INFO integration_test::kernels::conjugate_gradient: Benchmarking conjugate gradient kernel for case [31, 17], seed 789
+2026-11-03T18:48:09.332782Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T18:48:09.332854Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T18:48:09.332885Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:48:09.332900Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:48:09.332960Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T18:48:09.332977Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T18:48:09.332991Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:48:09.333005Z DEBUG engine::state::fields: Creating field with 544 elements
+2026-11-03T18:48:09.333015Z DEBUG engine::state::fields: Dimensions: [32, 17]
+2026-11-03T18:48:09.333050Z DEBUG engine::state::fields: Creating field with 558 elements
+2026-11-03T18:48:09.333067Z DEBUG engine::state::fields: Dimensions: [31, 18]
+2026-11-03T18:48:09.333101Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T18:48:09.333119Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T18:48:09.333132Z DEBUG engine::state:  - U Size:        [32, 17]
+2026-11-03T18:48:09.333144Z DEBUG engine::state:  - V Size:        [31, 18]
+2026-11-03T18:48:09.333158Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T18:48:09.333173Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T18:48:09.333189Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T18:48:09.333203Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T18:48:09.333218Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:48:09.333229Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:48:09.333271Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T18:48:09.333290Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T18:48:09.333302Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:48:09.333314Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:48:09.333325Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:48:09.333361Z DEBUG engine::state: Inserted new scalar field with id 2
+2026-11-03T18:48:09.333387Z DEBUG engine::state:  - SI Units:    
+2026-11-03T18:48:09.333397Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:48:09.333410Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T18:48:09.333424Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T18:48:09.333740Z DEBUG engine::engine: Validating engine...
+2026-11-03T18:48:09.333775Z DEBUG engine::engine: Validation successfull!
+2026-11-03T18:48:09.410029Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.449769Z  INFO engine::engine: Took 39 ms for frame
+2026-11-03T18:48:09.449843Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.449875Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.460209Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.460263Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.460298Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.469590Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.469631Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.469665Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.479519Z  INFO engine::engine: Took 9 ms for frame
+2026-11-03T18:48:09.479561Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.479592Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.489870Z  INFO engine::engine: Took 9 ms for frame
+2026-11-03T18:48:09.489911Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.489946Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.497285Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.497328Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.497358Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.506084Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.506125Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.506160Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.515676Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.515719Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.515740Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.526363Z  INFO engine::engine: Took 10 ms for frame
+2026-11-03T18:48:09.526397Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.526420Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.535091Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.535167Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.535201Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.542441Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.542489Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.542528Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.552421Z  INFO engine::engine: Took 9 ms for frame
+2026-11-03T18:48:09.552454Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.552472Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.558566Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.558611Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.558631Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.565020Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.565053Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.565071Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.570896Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.570945Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.570962Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.577296Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.577329Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.577349Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.583303Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.583348Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.583377Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.589415Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.589447Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.589464Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.595195Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.595229Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.595246Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.601075Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.601108Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.601126Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.608079Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.608110Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.608128Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.613928Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.613965Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.613983Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.620215Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.620246Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.620264Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.626028Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.626059Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.626077Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.632205Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.632235Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.632252Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.637873Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.637908Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.637925Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.643851Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.643884Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.643904Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.651254Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.651285Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.651302Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.657732Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.657766Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.657784Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.663790Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.663842Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.663859Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.669677Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.669707Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.669724Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.676036Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.676067Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.676084Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.682065Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.682098Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.682115Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.689181Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.689213Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.689233Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.695595Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.695640Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.695665Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.702601Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.702636Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.702665Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.709000Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.709042Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.709066Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.715371Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.715407Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.715432Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.722657Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.722695Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.722722Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.729225Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.729261Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.729287Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.736549Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.736585Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.736614Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.742895Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.742960Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.742984Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.749058Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.749095Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.749126Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.754815Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.754853Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.754879Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.760735Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.760771Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.760800Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.766715Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.766762Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.766785Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.772984Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.773020Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.773046Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.778702Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.778738Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.778761Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.784656Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.784692Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.784715Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.790704Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.790769Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.790792Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.796923Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.796962Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.796986Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.802907Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.802945Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.802969Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.808947Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.808988Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.809010Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.815090Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.815137Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.815160Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.821096Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.821138Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.821160Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.828271Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.828309Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.828336Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.834310Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.834349Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.834372Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.840568Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:09.840617Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.840648Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.849097Z  INFO engine::engine: Took 7 ms for frame
+2026-11-03T18:48:09.849146Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.849178Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.859066Z  INFO engine::engine: Took 9 ms for frame
+2026-11-03T18:48:09.859108Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.859143Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.867490Z  INFO engine::engine: Took 7 ms for frame
+2026-11-03T18:48:09.867543Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.867580Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.876039Z  INFO engine::engine: Took 7 ms for frame
+2026-11-03T18:48:09.876081Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.876114Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.884928Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.884976Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.885007Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.893051Z  INFO engine::engine: Took 7 ms for frame
+2026-11-03T18:48:09.893099Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.893130Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.902833Z  INFO engine::engine: Took 9 ms for frame
+2026-11-03T18:48:09.902875Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.902894Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.911783Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.911880Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.911914Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.919033Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:09.919074Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.919106Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.928447Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.928489Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.928529Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.938593Z  INFO engine::engine: Took 9 ms for frame
+2026-11-03T18:48:09.938988Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.939010Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.947922Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.947970Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.948003Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.955965Z  INFO engine::engine: Took 7 ms for frame
+2026-11-03T18:48:09.956003Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.956027Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.965390Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.965432Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.965451Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.974848Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.974891Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.974912Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.985739Z  INFO engine::engine: Took 10 ms for frame
+2026-11-03T18:48:09.985771Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.985791Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:09.994668Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:09.994705Z DEBUG engine::engine: Done
+2026-11-03T18:48:09.994730Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.000692Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:10.000728Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.000753Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.007097Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:10.007138Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.007170Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.015811Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:10.015852Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.015885Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.023175Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:10.023222Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.023243Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.029222Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:10.029270Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.029291Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.035237Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:10.035284Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.035308Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.041464Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:10.041496Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.041523Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.047459Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:10.047509Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.047532Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.053539Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:10.053572Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.053593Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.059259Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:10.059296Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.059316Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.065556Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:10.065598Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.065629Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.075715Z  INFO engine::engine: Took 9 ms for frame
+2026-11-03T18:48:10.075757Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.075792Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.085529Z  INFO engine::engine: Took 9 ms for frame
+2026-11-03T18:48:10.085595Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.085616Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.094152Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:10.094212Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.094243Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.102398Z  INFO engine::engine: Took 7 ms for frame
+2026-11-03T18:48:10.102442Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.102476Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.112928Z  INFO engine::engine: Took 9 ms for frame
+2026-11-03T18:48:10.112969Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.112993Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.122715Z  INFO engine::engine: Took 9 ms for frame
+2026-11-03T18:48:10.122756Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.122784Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.131962Z  INFO engine::engine: Took 8 ms for frame
+2026-11-03T18:48:10.131997Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.132019Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.139323Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:10.139425Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.139454Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.151205Z  INFO engine::engine: Took 11 ms for frame
+2026-11-03T18:48:10.151245Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.151279Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.157986Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:10.158063Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.158085Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.170671Z  INFO engine::engine: Took 12 ms for frame
+2026-11-03T18:48:10.170758Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.170781Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.177717Z  INFO engine::engine: Took 6 ms for frame
+2026-11-03T18:48:10.177801Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.177829Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.185378Z  INFO engine::engine: Took 7 ms for frame
+2026-11-03T18:48:10.185423Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.185443Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:48:10.191567Z  INFO engine::engine: Took 5 ms for frame
+2026-11-03T18:48:10.191629Z DEBUG engine::engine: Done
+2026-11-03T18:48:10.191653Z  INFO integration_test::kernels::conjugate_gradient: Elapsed 7 ms per iteration for case [31, 17]
+2026-11-03T18:50:42.295705Z  INFO integration_test::kernels::conjugate_gradient: Benchmarking conjugate gradient kernel for case [31, 17], seed 789
+2026-11-03T18:50:42.295894Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T18:50:42.295976Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T18:50:42.296015Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:50:42.296032Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:50:42.296132Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T18:50:42.296151Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T18:50:42.296165Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:50:42.296179Z DEBUG engine::state::fields: Creating field with 544 elements
+2026-11-03T18:50:42.296192Z DEBUG engine::state::fields: Dimensions: [32, 17]
+2026-11-03T18:50:42.296227Z DEBUG engine::state::fields: Creating field with 558 elements
+2026-11-03T18:50:42.296244Z DEBUG engine::state::fields: Dimensions: [31, 18]
+2026-11-03T18:50:42.296275Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T18:50:42.296293Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T18:50:42.296305Z DEBUG engine::state:  - U Size:        [32, 17]
+2026-11-03T18:50:42.296318Z DEBUG engine::state:  - V Size:        [31, 18]
+2026-11-03T18:50:42.296334Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T18:50:42.296349Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T18:50:42.296365Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T18:50:42.296375Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T18:50:42.296385Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:50:42.296392Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:50:42.296422Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T18:50:42.296433Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T18:50:42.296454Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:50:42.296462Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:50:42.296468Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:50:42.296489Z DEBUG engine::state: Inserted new scalar field with id 2
+2026-11-03T18:50:42.296519Z DEBUG engine::state:  - SI Units:    
+2026-11-03T18:50:42.296526Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:50:42.296534Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T18:50:42.296544Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T18:50:42.296821Z DEBUG engine::engine: Validating engine...
+2026-11-03T18:50:42.296853Z DEBUG engine::engine: Validation successfull!
+2026-11-03T18:50:42.363685Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.391433Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.391494Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.399098Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.399137Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.404192Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.404219Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.409244Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.409273Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.414231Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.414260Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.419599Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.419633Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.424770Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.424798Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.429675Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.429701Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.434595Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.434623Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.439901Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.439930Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.446547Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.446576Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.451575Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.451605Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.457115Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.457142Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.462157Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.462184Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.467064Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.467092Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.472705Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.472741Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.477719Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.477747Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.482666Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.482694Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.488128Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.488155Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.492869Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.492899Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.497610Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.497636Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.502727Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.502752Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.507305Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.507331Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.512376Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.512402Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.516960Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.516986Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.521656Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.521683Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.528857Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.528885Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.540233Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.540279Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.549719Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.549755Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.559320Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.559353Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.566109Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.566141Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.571656Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.571686Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.577249Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.577277Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.589581Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.591012Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.599105Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.599136Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.604958Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.604990Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.615668Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.615722Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.627577Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.627621Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.635582Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.635625Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.643477Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.643526Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.651006Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.651042Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.656759Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.656805Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.662958Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.662994Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.668757Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.668805Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.675367Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.675404Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.681526Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.681569Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.688617Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.688664Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.694207Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.694241Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.700228Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.700264Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.706553Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.706588Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.712362Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.712398Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.718215Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.718263Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.724370Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.724403Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.730061Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.730095Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.735887Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.735924Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.741777Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.741822Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.748220Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.748256Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.754252Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.754286Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.760155Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.760200Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.766450Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.766487Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.772288Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.772323Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.778844Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.778875Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.784224Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.784267Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.790001Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.790056Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.796854Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.796899Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.803800Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.803831Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.810257Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.810287Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.815559Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.815598Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.821179Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.821213Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.826692Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.826724Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.832951Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.832984Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.838460Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.838495Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.845005Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.845037Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.850977Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.851007Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.856803Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.856854Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.862762Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.862798Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.868365Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.868394Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.876050Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.876097Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.884893Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.884926Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.890228Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.890263Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.896997Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.897031Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.902801Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.902833Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.908366Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.908406Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.914224Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.914259Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.920329Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.920373Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.926051Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.926082Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.932586Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.932615Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.938239Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.938279Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.944127Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.944159Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.949667Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.949720Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.955349Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.955378Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.961276Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.961318Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.967042Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.967074Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.972769Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.972807Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.978669Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.978703Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.985398Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.985432Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.991247Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.991290Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:42.997907Z DEBUG engine::engine: Done
+2026-11-03T18:50:42.997942Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:43.003645Z DEBUG engine::engine: Done
+2026-11-03T18:50:43.003693Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:43.009457Z DEBUG engine::engine: Done
+2026-11-03T18:50:43.009512Z  INFO integration_test::kernels::conjugate_gradient: Elapsed total of 6 ms per iteration for case [31, 17]
+2026-11-03T18:50:43.009553Z  INFO integration_test::kernels::conjugate_gradient: Gpu execution time 5 ms per iteration for case [31, 17]
+2026-11-03T18:50:58.540860Z  INFO integration_test::kernels::conjugate_gradient: Benchmarking conjugate gradient kernel for case [31, 17], seed 789
+2026-11-03T18:50:58.540964Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T18:50:58.541024Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T18:50:58.541055Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:50:58.541069Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:50:58.541114Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T18:50:58.541141Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T18:50:58.541153Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:50:58.541165Z DEBUG engine::state::fields: Creating field with 544 elements
+2026-11-03T18:50:58.541176Z DEBUG engine::state::fields: Dimensions: [32, 17]
+2026-11-03T18:50:58.541209Z DEBUG engine::state::fields: Creating field with 558 elements
+2026-11-03T18:50:58.541223Z DEBUG engine::state::fields: Dimensions: [31, 18]
+2026-11-03T18:50:58.541254Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T18:50:58.541269Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T18:50:58.541279Z DEBUG engine::state:  - U Size:        [32, 17]
+2026-11-03T18:50:58.541290Z DEBUG engine::state:  - V Size:        [31, 18]
+2026-11-03T18:50:58.541303Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T18:50:58.541318Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T18:50:58.541336Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T18:50:58.541351Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T18:50:58.541366Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:50:58.541375Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:50:58.541417Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T18:50:58.541433Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T18:50:58.541443Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:50:58.541455Z DEBUG engine::state::fields: Creating field with 527 elements
+2026-11-03T18:50:58.541464Z DEBUG engine::state::fields: Dimensions: [31, 17]
+2026-11-03T18:50:58.541528Z DEBUG engine::state: Inserted new scalar field with id 2
+2026-11-03T18:50:58.541544Z DEBUG engine::state:  - SI Units:    
+2026-11-03T18:50:58.541553Z DEBUG engine::state:  - Size:        [31, 17]
+2026-11-03T18:50:58.541565Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T18:50:58.541581Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T18:50:58.541865Z DEBUG engine::engine: Validating engine...
+2026-11-03T18:50:58.541893Z DEBUG engine::engine: Validation successfull!
+2026-11-03T18:50:58.603140Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.029376Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.029477Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.089469Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.089593Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.156165Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.156267Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.216982Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.217089Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.276638Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.276727Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.338042Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.338136Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.395523Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.395627Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.454884Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.454983Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.519423Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.519522Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.582600Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.582697Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.640708Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.640820Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.702045Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.702153Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.763854Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.763940Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.829347Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.829456Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.887332Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.887428Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:50:59.946640Z DEBUG engine::engine: Done
+2026-11-03T18:50:59.946739Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.014385Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.014470Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.073372Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.073496Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.131724Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.131826Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.193689Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.193789Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.261594Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.261700Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.323320Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.323417Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.381436Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.381532Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.442816Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.442921Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.509689Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.509773Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.571544Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.571645Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.637140Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.637255Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.698002Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.698104Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.765113Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.765203Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.824159Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.824258Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.888023Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.888181Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:00.946186Z DEBUG engine::engine: Done
+2026-11-03T18:51:00.946286Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.012102Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.012220Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.071364Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.071461Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.132880Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.133002Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.191134Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.191229Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.256159Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.256253Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.315215Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.315315Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.379862Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.379965Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.440404Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.440521Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.507467Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.507591Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.566574Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.566695Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.627101Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.627253Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.688553Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.688656Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.756279Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.756363Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.816352Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.816462Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.878238Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.878326Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.937212Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.937304Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:01.997496Z DEBUG engine::engine: Done
+2026-11-03T18:51:01.997591Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.057344Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.057454Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.117576Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.117690Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.177821Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.177925Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.240234Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.240331Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.309312Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.309445Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.368350Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.368456Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.428890Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.429004Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.490587Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.490685Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.558376Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.558507Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.618617Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.618730Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.679842Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.679952Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.743491Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.743587Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.810953Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.811076Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.872016Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.872125Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:02.955785Z DEBUG engine::engine: Done
+2026-11-03T18:51:02.955917Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.030547Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.030679Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.129515Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.129624Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.187754Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.187866Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.251284Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.251402Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.315058Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.315184Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.392967Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.393079Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.453432Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.453531Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.513861Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.513966Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.573899Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.574002Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.649753Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.649863Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.709420Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.709530Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.772653Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.772763Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.833071Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.833186Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.913139Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.913267Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:03.988221Z DEBUG engine::engine: Done
+2026-11-03T18:51:03.988335Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.075966Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.076109Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.161586Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.161683Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.222539Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.222648Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.289087Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.289191Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.349568Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.349668Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.414055Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.414162Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.472623Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.472710Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.538700Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.538767Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.600804Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.600892Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.669332Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.669405Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.728865Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.728978Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.792222Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.792306Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.849715Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.849815Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.918473Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.918577Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:04.977305Z DEBUG engine::engine: Done
+2026-11-03T18:51:04.977407Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:05.037993Z DEBUG engine::engine: Done
+2026-11-03T18:51:05.038077Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:05.098935Z DEBUG engine::engine: Done
+2026-11-03T18:51:05.099035Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:05.166802Z DEBUG engine::engine: Done
+2026-11-03T18:51:05.166894Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:05.226460Z DEBUG engine::engine: Done
+2026-11-03T18:51:05.226563Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:05.287683Z DEBUG engine::engine: Done
+2026-11-03T18:51:05.287781Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:51:05.346004Z DEBUG engine::engine: Done
+2026-11-03T18:51:05.346088Z  INFO integration_test::kernels::conjugate_gradient: Elapsed total of 67 ms per iteration for case [31, 17]
+2026-11-03T18:51:05.346123Z  INFO integration_test::kernels::conjugate_gradient: Gpu execution time 63 ms per iteration for case [31, 17]

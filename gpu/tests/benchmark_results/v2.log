@@ -1,0 +1,8 @@
+Added execution plan recording
+
+RESULTS:
+ - Mean: 2552
+ - Min: 2511
+ - Max: 2593
+ - Deviation: 26.977768
+ - Timeline: [2540, 2558, 2589, 2553, 2552, 2511, 2521, 2593, 2526, 2579]

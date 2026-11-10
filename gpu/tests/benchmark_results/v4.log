@@ -1,0 +1,8 @@
+Combined compute passes of execution plan
+
+RESULTS:
+ - Mean: 4530
+ - Min: 4503
+ - Max: 4574
+ - Deviation: 21.132914
+ - Timeline: [4519, 4539, 4558, 4526, 4539, 4512, 4515, 4517, 4503, 4574]

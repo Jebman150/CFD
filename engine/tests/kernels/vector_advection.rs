@@ -50,7 +50,7 @@ fn test_engine_scattered_vector_advection(
         let dy_value = state.parameter_ref().get_param_f32(dy)?;
         let dt_value = state.parameter_ref().get_param_f32(delta_t)?;
 
-        let expected = cpu_validator::vector_advection_cpu(
+        let expected = cpu_validator::vector_advection::vector_advection_cpu(
             &u, &v,
             &u, &v,
             grid_size,

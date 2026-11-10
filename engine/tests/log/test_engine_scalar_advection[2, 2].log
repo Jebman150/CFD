@@ -60,3 +60,217 @@
 2026-10-31T16:26:30.635382Z DEBUG engine::engine: Executing kernel KernelID(0)
 2026-10-31T16:26:30.635618Z  INFO engine::gpu::kernel_resources: Updating buffer copy
 2026-10-31T16:26:31.209118Z DEBUG engine::engine: Done
+2026-11-02T21:48:03.048076Z  INFO integration_test::kernels::scalar_advection: Testing scalar advection kernel for case [2, 2], seed 123
+2026-11-02T21:48:03.048389Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T21:48:03.048504Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T21:48:03.048560Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T21:48:03.048585Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T21:48:03.048666Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T21:48:03.048700Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T21:48:03.048723Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T21:48:03.048745Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T21:48:03.048767Z DEBUG engine::state::fields: Dimensions: [3, 2]
+2026-11-02T21:48:03.048835Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T21:48:03.048878Z DEBUG engine::state::fields: Dimensions: [2, 3]
+2026-11-02T21:48:03.048946Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T21:48:03.048977Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T21:48:03.049001Z DEBUG engine::state:  - U Size:        [3, 2]
+2026-11-02T21:48:03.049021Z DEBUG engine::state:  - V Size:        [2, 3]
+2026-11-02T21:48:03.049048Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T21:48:03.049071Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T21:48:03.049098Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T21:48:03.049124Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T21:48:03.049151Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T21:48:03.049391Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T21:48:03.049424Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T21:48:03.049504Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T21:48:03.049537Z DEBUG engine::state:  - SI Units:    
+2026-11-02T21:48:03.049559Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T21:48:03.049652Z DEBUG engine::engine: Validating engine...
+2026-11-02T21:48:03.049703Z DEBUG engine::engine: Validation successfull!
+2026-11-02T21:48:03.071172Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T21:48:03.071350Z  INFO engine::gpu::kernel_resources: Updating buffer copy
+2026-11-02T21:48:03.191529Z DEBUG engine::engine: Done
+2026-11-02T21:50:14.097129Z  INFO integration_test::kernels::scalar_advection: Testing scalar advection kernel for case [2, 2], seed 123
+2026-11-02T21:50:14.098410Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T21:50:14.098467Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T21:50:14.098492Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T21:50:14.098501Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T21:50:14.098598Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T21:50:14.098612Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T21:50:14.098620Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T21:50:14.098628Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T21:50:14.098636Z DEBUG engine::state::fields: Dimensions: [3, 2]
+2026-11-02T21:50:14.098658Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T21:50:14.098668Z DEBUG engine::state::fields: Dimensions: [2, 3]
+2026-11-02T21:50:14.098686Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T21:50:14.098697Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T21:50:14.098703Z DEBUG engine::state:  - U Size:        [3, 2]
+2026-11-02T21:50:14.098710Z DEBUG engine::state:  - V Size:        [2, 3]
+2026-11-02T21:50:14.098720Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T21:50:14.098729Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T21:50:14.098737Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T21:50:14.098745Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T21:50:14.098757Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T21:50:14.098961Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T21:50:14.098975Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T21:50:14.099002Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T21:50:14.099013Z DEBUG engine::state:  - SI Units:    
+2026-11-02T21:50:14.099018Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T21:50:14.099048Z DEBUG engine::engine: Validating engine...
+2026-11-02T21:50:14.099070Z DEBUG engine::engine: Validation successfull!
+2026-11-02T21:50:14.114658Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T21:50:14.114799Z  INFO engine::gpu::kernel_resources: Updating buffer copy
+2026-11-02T21:50:14.401603Z DEBUG engine::engine: Done
+2026-11-02T22:05:47.036813Z  INFO integration_test::kernels::scalar_advection: Testing scalar advection kernel for case [2, 2], seed 123
+2026-11-02T22:05:47.037011Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T22:05:47.037135Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T22:05:47.037186Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T22:05:47.037207Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T22:05:47.037287Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T22:05:47.037314Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T22:05:47.037333Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T22:05:47.037358Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T22:05:47.037377Z DEBUG engine::state::fields: Dimensions: [3, 2]
+2026-11-02T22:05:47.037435Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T22:05:47.037456Z DEBUG engine::state::fields: Dimensions: [2, 3]
+2026-11-02T22:05:47.037508Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T22:05:47.037531Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T22:05:47.037549Z DEBUG engine::state:  - U Size:        [3, 2]
+2026-11-02T22:05:47.037569Z DEBUG engine::state:  - V Size:        [2, 3]
+2026-11-02T22:05:47.037588Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T22:05:47.037609Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T22:05:47.037631Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T22:05:47.037651Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T22:05:47.037676Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T22:05:47.037912Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T22:05:47.037945Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T22:05:47.038015Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T22:05:47.038044Z DEBUG engine::state:  - SI Units:    
+2026-11-02T22:05:47.038060Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T22:05:47.038138Z DEBUG engine::engine: Validating engine...
+2026-11-02T22:05:47.038189Z DEBUG engine::engine: Validation successfull!
+2026-11-02T22:05:47.246590Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T22:05:47.246721Z  INFO engine::gpu::kernel_resources: Updating buffer copy
+2026-11-02T22:05:48.001142Z DEBUG engine::engine: Done
+2026-11-02T22:10:28.051481Z  INFO integration_test::kernels::scalar_advection: Testing scalar advection kernel for case [2, 2], seed 123
+2026-11-02T22:10:28.053049Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T22:10:28.053114Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T22:10:28.053141Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T22:10:28.053152Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T22:10:28.053193Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T22:10:28.053206Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T22:10:28.053216Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T22:10:28.053226Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T22:10:28.053234Z DEBUG engine::state::fields: Dimensions: [3, 2]
+2026-11-02T22:10:28.053260Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T22:10:28.053270Z DEBUG engine::state::fields: Dimensions: [2, 3]
+2026-11-02T22:10:28.053294Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T22:10:28.053308Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T22:10:28.053316Z DEBUG engine::state:  - U Size:        [3, 2]
+2026-11-02T22:10:28.053325Z DEBUG engine::state:  - V Size:        [2, 3]
+2026-11-02T22:10:28.053336Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T22:10:28.053346Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T22:10:28.053358Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T22:10:28.053369Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T22:10:28.053383Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T22:10:28.053493Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T22:10:28.053509Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T22:10:28.053543Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T22:10:28.053557Z DEBUG engine::state:  - SI Units:    
+2026-11-02T22:10:28.053565Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T22:10:28.053600Z DEBUG engine::engine: Validating engine...
+2026-11-02T22:10:28.053630Z DEBUG engine::engine: Validation successfull!
+2026-11-02T22:10:28.151026Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T22:10:28.151329Z  INFO engine::gpu::kernel_resources: Updating buffer copy
+2026-11-02T22:10:28.202670Z DEBUG engine::engine: Done
+2026-11-02T23:17:56.363463Z  INFO integration_test::kernels::scalar_advection: Testing scalar advection kernel for case [2, 2], seed 123
+2026-11-02T23:17:56.364582Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:17:56.364690Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:17:56.364733Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T23:17:56.364751Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T23:17:56.364817Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:17:56.364839Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:17:56.364857Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T23:17:56.364890Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T23:17:56.364903Z DEBUG engine::state::fields: Dimensions: [3, 2]
+2026-11-02T23:17:56.364950Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T23:17:56.364970Z DEBUG engine::state::fields: Dimensions: [2, 3]
+2026-11-02T23:17:56.365009Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:17:56.365030Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:17:56.365045Z DEBUG engine::state:  - U Size:        [3, 2]
+2026-11-02T23:17:56.365059Z DEBUG engine::state:  - V Size:        [2, 3]
+2026-11-02T23:17:56.365077Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:17:56.365094Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:17:56.365114Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:17:56.365132Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:17:56.365149Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:17:56.365367Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T23:17:56.365393Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T23:17:56.365429Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:17:56.365440Z DEBUG engine::state:  - SI Units:    
+2026-11-02T23:17:56.365447Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T23:17:56.365481Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:17:56.365504Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:17:56.431058Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:17:56.492553Z DEBUG engine::engine: Done
+2026-11-02T23:19:32.817271Z  INFO integration_test::kernels::scalar_advection: Testing scalar advection kernel for case [2, 2], seed 123
+2026-11-02T23:19:32.817834Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:19:32.817987Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:19:32.818046Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T23:19:32.818070Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T23:19:32.818146Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:19:32.818172Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:19:32.818191Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T23:19:32.818210Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T23:19:32.818227Z DEBUG engine::state::fields: Dimensions: [3, 2]
+2026-11-02T23:19:32.818282Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-02T23:19:32.818311Z DEBUG engine::state::fields: Dimensions: [2, 3]
+2026-11-02T23:19:32.818369Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:19:32.818400Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:19:32.818420Z DEBUG engine::state:  - U Size:        [3, 2]
+2026-11-02T23:19:32.818441Z DEBUG engine::state:  - V Size:        [2, 3]
+2026-11-02T23:19:32.818466Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:19:32.818492Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:19:32.818518Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:19:32.818546Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:19:32.818572Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:19:32.818822Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-02T23:19:32.818858Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-02T23:19:32.818949Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:19:32.818980Z DEBUG engine::state:  - SI Units:    
+2026-11-02T23:19:32.818999Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-02T23:19:32.819078Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:19:32.819132Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:19:32.893031Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:19:32.927833Z DEBUG engine::engine: Done
+2026-11-03T18:30:02.098841Z  INFO integration_test::kernels::scalar_advection: Testing scalar advection kernel for case [2, 2], seed 123
+2026-11-03T18:30:02.099439Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T18:30:02.099522Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T18:30:02.099572Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-03T18:30:02.099589Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-03T18:30:02.099662Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T18:30:02.099678Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T18:30:02.099691Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-03T18:30:02.099705Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-03T18:30:02.099716Z DEBUG engine::state::fields: Dimensions: [3, 2]
+2026-11-03T18:30:02.099750Z DEBUG engine::state::fields: Creating field with 6 elements
+2026-11-03T18:30:02.099765Z DEBUG engine::state::fields: Dimensions: [2, 3]
+2026-11-03T18:30:02.099797Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T18:30:02.099813Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T18:30:02.099825Z DEBUG engine::state:  - U Size:        [3, 2]
+2026-11-03T18:30:02.099835Z DEBUG engine::state:  - V Size:        [2, 3]
+2026-11-03T18:30:02.099852Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T18:30:02.099866Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T18:30:02.099880Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T18:30:02.099896Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T18:30:02.099910Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T18:30:02.100097Z DEBUG engine::state::fields: Creating field with 4 elements
+2026-11-03T18:30:02.100119Z DEBUG engine::state::fields: Dimensions: [2, 2]
+2026-11-03T18:30:02.100165Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T18:30:02.100180Z DEBUG engine::state:  - SI Units:    
+2026-11-03T18:30:02.100191Z DEBUG engine::state:  - Size:        [2, 2]
+2026-11-03T18:30:02.100243Z DEBUG engine::engine: Validating engine...
+2026-11-03T18:30:02.100276Z DEBUG engine::engine: Validation successfull!
+2026-11-03T18:30:02.113440Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:30:02.119980Z DEBUG engine::engine: Done

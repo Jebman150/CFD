@@ -1,0 +1,8 @@
+Naive implementation, single kernel execution, repeated argument resolving
+
+RESULTS:
+ - Mean: 546
+ - Min: 540
+ - Max: 553
+ - Deviation: 3.8729835
+ - Timeline: [547, 544, 549, 551, 541, 553, 540, 546, 547, 546]

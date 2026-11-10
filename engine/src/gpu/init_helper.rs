@@ -49,16 +49,3 @@ pub fn add_layout_buffer(entry_list: &mut Vec<wgpu::BindGroupLayoutEntry>, bindi
         count: None,
     });
 }
-
-pub fn add_layout_uniform(entry_list: &mut Vec<wgpu::BindGroupLayoutEntry>, binding: u32) {
-    entry_list.push(wgpu::BindGroupLayoutEntry {
-        binding: binding,
-        visibility: wgpu::ShaderStages::COMPUTE,
-        ty: wgpu::BindingType::Buffer {
-            ty: wgpu::BufferBindingType::Uniform,
-            has_dynamic_offset: false,
-            min_binding_size: None,
-        },
-        count: None,
-    });
-}

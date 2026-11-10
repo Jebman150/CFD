@@ -5,7 +5,7 @@ use anyhow::Error;
 use crate::{GPUContext, ParameterLayout, SIUnitDimensions, ScalarFieldID, SimulationState, VectorFieldID, VectorFieldStorage::{Collocated, Scattered}, engine::operations::{KernelOperation, parameter_validation::{ParameterRequirement, ParameterRequirementLayout}}, gpu::{init_helper, kernel::{ComputeKernel, LeafKernel}, kernel_resources::ParameterResource}, state::fields::Field};
 
 
-
+#[derive(Clone)]
 pub struct DivergenceOperator {
     pub input: VectorFieldID,
     pub output: ScalarFieldID,

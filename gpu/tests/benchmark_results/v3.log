@@ -1,0 +1,8 @@
+Added shared local parameter arena
+
+RESULTS:
+ - Mean: 3407
+ - Min: 3341
+ - Max: 3455
+ - Deviation: 35.802235
+ - Timeline: [3381, 3386, 3444, 3341, 3434, 3369, 3396, 3440, 3455, 3424]

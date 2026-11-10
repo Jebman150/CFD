@@ -7,6 +7,7 @@ pub mod divergence;
 pub mod advection;
 pub mod projection;
 pub mod magnitude;
+pub mod pressure_solver;
 
 pub trait KernelOperation {
     fn name(&self) -> &'static str;

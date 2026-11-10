@@ -1,9 +1,9 @@
-use std::{collections::HashMap, sync::Arc};
+use std::sync::Arc;
 
 use anyhow::Error;
 use wgpu::{BindGroup, BindGroupLayoutEntry, CommandEncoder, ComputePipeline, Device};
 
-use crate::{ParamID, SimulationState, gpu::kernel_resources::{self, BufferCopy, ParameterResource}};
+use crate::{GPUContext, ParamID, SimulationState, gpu::kernel_resources::{self, BufferCopy, LocalParameters, ParameterResource, StorageBuffer}};
 
 use super::init_helper;
 
@@ -55,6 +55,12 @@ pub trait ComputeKernel {
     fn get_name(&self) -> &'static str;
 
     fn update_resources(&self, state: &SimulationState, command_encoder: &mut CommandEncoder);
+    fn execute_and_log_iterations(
+        &self,
+        gpu_context: &Arc<GPUContext>,
+        state: &SimulationState,
+        logger: fn(gpu_context: &Arc<GPUContext>, state: &SimulationState),
+    ) -> anyhow::Result<()>;
 }
 
 #[derive(Debug, Clone)]
@@ -152,7 +158,6 @@ impl ComputeKernel for LeafKernel {
         compute_pass.set_pipeline(pipeline);
         compute_pass.set_bind_group(0, bind_group, &[]);
 
-
         compute_pass.dispatch_workgroups(self.work_size.div_ceil(64) as u32, 1, 1);
         Ok(())
     }
@@ -169,6 +174,15 @@ impl ComputeKernel for LeafKernel {
             cp.encode_update(command_encoder);
         }
     }
+
+    fn execute_and_log_iterations(
+        &self,
+        _gpu_context: &Arc<GPUContext>,
+        _state: &SimulationState,
+        _logger: fn(gpu_context: &Arc<GPUContext>, state: &SimulationState),
+    ) -> anyhow::Result<()> {
+        todo!()
+    }
     
 }
 
@@ -178,26 +192,65 @@ pub struct MultiStageKernel {
     stages: Vec<LeafKernel>,
     postprocessor: Vec<LeafKernel>,
     iteration_count: usize,
-    helper_buffer: HashMap<usize, wgpu::Buffer>,
+    storage_buffers: Vec<StorageBuffer>,
+    local_parameters: Option<LocalParameters>,
+    parameter: Option<kernel_resources::ParameterResource>,
+    buffer_copies: Vec<kernel_resources::BufferCopy>,
 }
 
 impl MultiStageKernel {
     pub fn new(
         name: &'static str,
-        preprocessor: Vec<LeafKernel>, 
         stages: Vec<LeafKernel>,
-        postprocessor: Vec<LeafKernel>,
-        iterations: usize,
-        helper_buffers: HashMap<usize, wgpu::Buffer>
+        iterations: usize
     ) -> Self {
         Self {
             name,
-            preprocessor,
+            preprocessor: Vec::new(),
             stages,
-            postprocessor,
+            postprocessor: Vec::new(),
             iteration_count: iterations,
-            helper_buffer: helper_buffers,
+            storage_buffers: Vec::new(),
+            local_parameters: None,
+            parameter: None,
+            buffer_copies: Vec::new(),
         }
+    }
+
+    pub fn add_storage_buffer(mut self, buffer: StorageBuffer) -> Self {
+        self.storage_buffers.push(buffer);
+        self
+    }
+
+    pub fn add_local_parameters(mut self, params: LocalParameters) -> Self {
+        self.local_parameters = Some(params);
+        self
+    }
+
+    pub fn add_parameter_resource(mut self, resource: ParameterResource) -> Self {
+        self.parameter = Some(resource);
+        self
+    }
+
+    pub fn add_buffer_copy(mut self, resource: BufferCopy) -> Self {
+        self.buffer_copies.push(resource);
+        self
+    }
+
+    pub fn add_preprocessor(mut self, preprocessor: Vec<LeafKernel>) -> Self {
+        self.preprocessor = preprocessor;
+        self
+    }
+
+    pub fn add_postprocessor(mut self, postprocessor: Vec<LeafKernel>) -> Self {
+        self.postprocessor = postprocessor;
+        self
+    }
+
+    fn get_encoder(gpu_context: &Arc<GPUContext>) -> CommandEncoder {
+        gpu_context.device.create_command_encoder(&wgpu::wgt::CommandEncoderDescriptor{
+            label: Some("MultiStageKernel iteration execution encoder"),
+        })
     }
 }
 
@@ -225,6 +278,49 @@ impl ComputeKernel for MultiStageKernel {
     }
     
     fn update_resources(&self, state: &SimulationState, command_encoder: &mut CommandEncoder) {
-        todo!()
+        if let Some(params) = &self.parameter {
+            params.update(state.parameter_ref());
+        }
+        for cp in &self.buffer_copies {
+            cp.encode_update(command_encoder);
+        }
+        for prep in &self.preprocessor {
+            prep.update_resources(state, command_encoder);
+        }
+        for stage in &self.stages {
+            stage.update_resources(state, command_encoder);
+        }
+        for postp in &self.postprocessor {
+            postp.update_resources(state, command_encoder);
+        }
+    }
+
+    fn execute_and_log_iterations(
+        &self,
+        gpu_context: &Arc<GPUContext>,
+        state: &SimulationState,
+        logger: fn(gpu_context: &Arc<GPUContext>, state: &SimulationState),
+    ) -> anyhow::Result<()> {
+        for prep in &self.preprocessor {
+            let mut encoder = Self::get_encoder(gpu_context);
+            prep.encode(&mut encoder)?;
+            gpu_context.queue.submit([encoder.finish()]);
+            logger(gpu_context, state);
+        }
+        for _iter in 0..self.iteration_count {
+            let mut encoder = Self::get_encoder(gpu_context);
+            for stage in &self.stages {
+                stage.encode(&mut encoder)?;
+            }
+            gpu_context.queue.submit([encoder.finish()]);
+            logger(gpu_context, state);
+        }
+        for postp in &self.postprocessor {
+            let mut encoder = Self::get_encoder(gpu_context);
+            postp.encode(&mut encoder)?;
+            gpu_context.queue.submit([encoder.finish()]);
+            logger(gpu_context, state);
+        }
+        Ok(())
     }
 }

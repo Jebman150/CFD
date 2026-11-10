@@ -1,0 +1,448 @@
+2026-11-02T23:17:56.197677Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [512, 512], seed 54321
+2026-11-02T23:17:56.197901Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:17:56.197960Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:17:56.197995Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-02T23:17:56.198010Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-02T23:17:56.198077Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:17:56.198094Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:17:56.198104Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-02T23:17:56.198115Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-02T23:17:56.198122Z DEBUG engine::state::fields: Dimensions: [513, 512]
+2026-11-02T23:17:56.198151Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-02T23:17:56.198163Z DEBUG engine::state::fields: Dimensions: [512, 513]
+2026-11-02T23:17:56.198188Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:17:56.198201Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:17:56.198209Z DEBUG engine::state:  - U Size:        [513, 512]
+2026-11-02T23:17:56.198219Z DEBUG engine::state:  - V Size:        [512, 513]
+2026-11-02T23:17:56.198229Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:17:56.198239Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:17:56.198248Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:17:56.198257Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:17:56.198267Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-02T23:17:56.198275Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-02T23:17:56.198305Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:17:56.198319Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-02T23:17:56.198327Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-02T23:17:56.198338Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:17:56.198355Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-02T23:17:56.363658Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:17:56.363730Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:17:56.437494Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:17:57.178497Z DEBUG engine::engine: Done
+2026-11-02T23:19:32.887961Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [512, 512], seed 54321
+2026-11-02T23:19:32.888485Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:19:32.888561Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:19:32.888598Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-02T23:19:32.888617Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-02T23:19:32.888693Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:19:32.888718Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:19:32.888734Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-02T23:19:32.888749Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-02T23:19:32.888765Z DEBUG engine::state::fields: Dimensions: [513, 512]
+2026-11-02T23:19:32.888812Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-02T23:19:32.888836Z DEBUG engine::state::fields: Dimensions: [512, 513]
+2026-11-02T23:19:32.888910Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:19:32.888950Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:19:32.888970Z DEBUG engine::state:  - U Size:        [513, 512]
+2026-11-02T23:19:32.888988Z DEBUG engine::state:  - V Size:        [512, 513]
+2026-11-02T23:19:32.889008Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:19:32.889043Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:19:32.889067Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:19:32.889095Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:19:32.889118Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-02T23:19:32.889139Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-02T23:19:32.889208Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:19:32.889235Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-02T23:19:32.889252Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-02T23:19:32.889273Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:19:32.889301Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-02T23:19:33.032813Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:19:33.032908Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:19:33.044551Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:19:33.140475Z DEBUG engine::engine: Done
+2026-11-02T23:52:17.454450Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [512, 512], seed 54321
+2026-11-02T23:52:17.454917Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-02T23:52:17.455040Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-02T23:52:17.455092Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-02T23:52:17.455115Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-02T23:52:17.455212Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-02T23:52:17.455235Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-02T23:52:17.455253Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-02T23:52:17.455268Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-02T23:52:17.455282Z DEBUG engine::state::fields: Dimensions: [513, 512]
+2026-11-02T23:52:17.455321Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-02T23:52:17.455337Z DEBUG engine::state::fields: Dimensions: [512, 513]
+2026-11-02T23:52:17.455371Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-02T23:52:17.455390Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-02T23:52:17.455407Z DEBUG engine::state:  - U Size:        [513, 512]
+2026-11-02T23:52:17.455420Z DEBUG engine::state:  - V Size:        [512, 513]
+2026-11-02T23:52:17.455436Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-02T23:52:17.455454Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-02T23:52:17.455472Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-02T23:52:17.455490Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-02T23:52:17.455507Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-02T23:52:17.455522Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-02T23:52:17.455574Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-02T23:52:17.455592Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-02T23:52:17.455606Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-02T23:52:17.455620Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-02T23:52:17.455640Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-02T23:52:17.531742Z DEBUG engine::engine: Validating engine...
+2026-11-02T23:52:17.531781Z DEBUG engine::engine: Validation successfull!
+2026-11-02T23:52:17.542979Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-02T23:52:17.543198Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543258Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543294Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543321Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543346Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543365Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543395Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543422Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543457Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543489Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543516Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543543Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543566Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543592Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543622Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543652Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543680Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543714Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543744Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543771Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543797Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543822Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543851Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543897Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543929Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543949Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.543970Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.543989Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544008Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544030Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544049Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544070Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544095Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544117Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544139Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544163Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544189Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544216Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544245Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544278Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544312Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544340Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544369Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544401Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544431Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544457Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544483Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544525Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544551Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544583Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544609Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544635Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544662Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544691Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544719Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544748Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544774Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544802Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544831Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544866Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544895Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544924Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.544955Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.544984Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545014Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545048Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545077Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545106Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545137Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545172Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545203Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545231Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545266Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545291Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545317Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545345Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545373Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545399Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545432Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545460Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545492Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545521Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545551Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545586Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545631Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545668Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545705Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545741Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545775Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545807Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545841Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545878Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545917Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.545958Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.545992Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546026Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546058Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546093Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546130Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546170Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546201Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546237Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546271Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546307Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546339Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546377Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546412Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546446Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546480Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546515Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546552Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546583Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546618Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546655Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546691Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546721Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546757Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546792Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546826Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546857Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546901Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.546934Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.546970Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547003Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547041Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547074Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547109Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547143Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547203Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547237Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547271Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547307Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547343Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547377Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547413Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547445Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547478Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547507Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547541Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547583Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547615Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547649Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547684Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547724Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547760Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547796Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547831Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547870Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547906Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547935Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.547965Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.547996Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548030Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548061Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548097Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548132Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548168Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548201Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548239Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548274Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548307Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548342Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548377Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548405Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548430Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548458Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548490Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548522Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548553Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548584Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548613Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548647Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548679Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548717Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548751Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548791Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548830Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548873Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548907Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548936Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.548967Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.548996Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.549028Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.549066Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.549102Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.549143Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.549177Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.549207Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.549240Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.549269Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.549303Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.549335Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.549369Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.549397Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.549432Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.549463Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.549490Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.549519Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:17.549550Z  INFO engine::gpu::kernel: Encoding Gauss seidel red update
+2026-11-02T23:52:17.549585Z  INFO engine::gpu::kernel: Encoding Gauss seidel black update
+2026-11-02T23:52:18.434664Z DEBUG engine::engine: Done
+2026-11-03T12:39:48.125541Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [512, 512], seed 54321
+2026-11-03T12:39:48.125965Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T12:39:48.126035Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T12:39:48.126068Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-03T12:39:48.126081Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-03T12:39:48.126146Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T12:39:48.126170Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T12:39:48.126182Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-03T12:39:48.126199Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-03T12:39:48.126210Z DEBUG engine::state::fields: Dimensions: [513, 512]
+2026-11-03T12:39:48.126248Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-03T12:39:48.126265Z DEBUG engine::state::fields: Dimensions: [512, 513]
+2026-11-03T12:39:48.126302Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T12:39:48.126321Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T12:39:48.126339Z DEBUG engine::state:  - U Size:        [513, 512]
+2026-11-03T12:39:48.126354Z DEBUG engine::state:  - V Size:        [512, 513]
+2026-11-03T12:39:48.126383Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T12:39:48.126398Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T12:39:48.126415Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T12:39:48.126427Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T12:39:48.126438Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-03T12:39:48.126449Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-03T12:39:48.126510Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T12:39:48.126537Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T12:39:48.126547Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-03T12:39:48.126561Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T12:39:48.126575Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T12:39:48.206892Z DEBUG engine::engine: Validating engine...
+2026-11-03T12:39:48.206986Z DEBUG engine::engine: Validation successfull!
+2026-11-03T12:39:48.218417Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T12:39:48.416863Z DEBUG engine::engine: Done
+2026-11-03T12:40:48.337317Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [512, 512], seed 54321
+2026-11-03T12:40:48.337540Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T12:40:48.337645Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T12:40:48.337696Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-03T12:40:48.337716Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-03T12:40:48.337817Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T12:40:48.337841Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T12:40:48.337862Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-03T12:40:48.337881Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-03T12:40:48.337898Z DEBUG engine::state::fields: Dimensions: [513, 512]
+2026-11-03T12:40:48.337943Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-03T12:40:48.337965Z DEBUG engine::state::fields: Dimensions: [512, 513]
+2026-11-03T12:40:48.338008Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T12:40:48.338032Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T12:40:48.338049Z DEBUG engine::state:  - U Size:        [513, 512]
+2026-11-03T12:40:48.338067Z DEBUG engine::state:  - V Size:        [512, 513]
+2026-11-03T12:40:48.338101Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T12:40:48.338121Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T12:40:48.338144Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T12:40:48.338163Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T12:40:48.338185Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-03T12:40:48.338199Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-03T12:40:48.338261Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T12:40:48.338284Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T12:40:48.338298Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-03T12:40:48.338316Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T12:40:48.338341Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T12:40:48.403160Z DEBUG engine::engine: Validating engine...
+2026-11-03T12:40:48.403217Z DEBUG engine::engine: Validation successfull!
+2026-11-03T12:40:48.412242Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T12:40:48.532042Z DEBUG engine::engine: Done
+2026-11-03T12:43:15.908328Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [512, 512], seed 54321
+2026-11-03T12:43:15.908545Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T12:43:15.908621Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T12:43:15.908658Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-03T12:43:15.908673Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-03T12:43:15.908742Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T12:43:15.908761Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T12:43:15.908775Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-03T12:43:15.908786Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-03T12:43:15.908798Z DEBUG engine::state::fields: Dimensions: [513, 512]
+2026-11-03T12:43:15.908832Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-03T12:43:15.908846Z DEBUG engine::state::fields: Dimensions: [512, 513]
+2026-11-03T12:43:15.908876Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T12:43:15.908891Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T12:43:15.908903Z DEBUG engine::state:  - U Size:        [513, 512]
+2026-11-03T12:43:15.908912Z DEBUG engine::state:  - V Size:        [512, 513]
+2026-11-03T12:43:15.908942Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T12:43:15.908955Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T12:43:15.908968Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T12:43:15.908978Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T12:43:15.908990Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-03T12:43:15.908998Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-03T12:43:15.909043Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T12:43:15.909060Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T12:43:15.909068Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-03T12:43:15.909081Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T12:43:15.909097Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T12:43:15.989255Z DEBUG engine::engine: Validating engine...
+2026-11-03T12:43:15.989346Z DEBUG engine::engine: Validation successfull!
+2026-11-03T12:43:16.001044Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T12:43:16.071711Z DEBUG engine::engine: Done
+2026-11-03T13:36:08.647532Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [512, 512], seed 54321
+2026-11-03T13:36:08.647729Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T13:36:08.647797Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T13:36:08.647825Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-03T13:36:08.647834Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-03T13:36:08.647915Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T13:36:08.647931Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T13:36:08.647940Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-03T13:36:08.647948Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-03T13:36:08.647957Z DEBUG engine::state::fields: Dimensions: [513, 512]
+2026-11-03T13:36:08.647982Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-03T13:36:08.647992Z DEBUG engine::state::fields: Dimensions: [512, 513]
+2026-11-03T13:36:08.648016Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T13:36:08.648027Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T13:36:08.648035Z DEBUG engine::state:  - U Size:        [513, 512]
+2026-11-03T13:36:08.648043Z DEBUG engine::state:  - V Size:        [512, 513]
+2026-11-03T13:36:08.648072Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T13:36:08.648082Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T13:36:08.648091Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T13:36:08.648098Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T13:36:08.648107Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-03T13:36:08.648113Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-03T13:36:08.648158Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T13:36:08.648168Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T13:36:08.648174Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-03T13:36:08.648181Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T13:36:08.648191Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T13:36:08.726663Z DEBUG engine::engine: Validating engine...
+2026-11-03T13:36:08.726740Z DEBUG engine::engine: Validation successfull!
+2026-11-03T13:36:08.737404Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T13:36:08.811870Z DEBUG engine::engine: Done
+2026-11-03T18:30:00.858583Z  INFO integration_test::kernels::rb_gauss_seidel: Testing gauss seidel kernel for case [512, 512], seed 54321
+2026-11-03T18:30:00.860025Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::engine: Creating new simulation engine
+2026-11-03T18:30:00.860088Z DEBUG new{gpu_context=GPUContext { instance: Instance { inner: Core(ContextWgpuCore { type: "Native" }) }, adapter: Adapter { inner: Core(CoreAdapter { context: ContextWgpuCore { type: "Native" }, id: AdapterId(0,1) }) }, device: Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: DeviceId(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(POLYGON_MODE_LINE), features_webgpu: FeaturesWebGPU(0x0) } }) }, queue: Queue { inner: Core(CoreQueue { context: ContextWgpuCore { type: "Native" }, id: QueueId(0,1), error_sink: Mutex { data: ErrorSink } }) } }}: engine::state: Initializing simulation state
+2026-11-03T18:30:00.860124Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-03T18:30:00.860137Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-03T18:30:00.860196Z DEBUG engine::state: Inserted new scalar field with id 0
+2026-11-03T18:30:00.860212Z DEBUG engine::state:  - SI Units:    m^-1 kg^1 s^-2 
+2026-11-03T18:30:00.860225Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-03T18:30:00.860236Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-03T18:30:00.860248Z DEBUG engine::state::fields: Dimensions: [513, 512]
+2026-11-03T18:30:00.860274Z DEBUG engine::state::fields: Creating field with 262656 elements
+2026-11-03T18:30:00.860287Z DEBUG engine::state::fields: Dimensions: [512, 513]
+2026-11-03T18:30:00.860313Z DEBUG engine::state: Inserted new scattered vector field with id 0
+2026-11-03T18:30:00.860327Z DEBUG engine::state:  - SI Units:    m^1 s^-1 
+2026-11-03T18:30:00.860338Z DEBUG engine::state:  - U Size:        [513, 512]
+2026-11-03T18:30:00.860349Z DEBUG engine::state:  - V Size:        [512, 513]
+2026-11-03T18:30:00.860372Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(0) and dimensions 
+2026-11-03T18:30:00.860385Z DEBUG engine::state::parameter_registry: Registered u32 parameter with id ParamID(1) and dimensions 
+2026-11-03T18:30:00.860400Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(2) and dimensions m^1 
+2026-11-03T18:30:00.860412Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(3) and dimensions m^1 
+2026-11-03T18:30:00.860426Z DEBUG engine::state::fields: Creating field with 262144 elements
+2026-11-03T18:30:00.860435Z DEBUG engine::state::fields: Dimensions: [512, 512]
+2026-11-03T18:30:00.860472Z DEBUG engine::state: Inserted new scalar field with id 1
+2026-11-03T18:30:00.860486Z DEBUG engine::state:  - SI Units:    s^-1 
+2026-11-03T18:30:00.860494Z DEBUG engine::state:  - Size:        [512, 512]
+2026-11-03T18:30:00.860518Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(4) and dimensions s^1 
+2026-11-03T18:30:00.860533Z DEBUG engine::state::parameter_registry: Registered f32 parameter with id ParamID(5) and dimensions m^-3 kg^1 
+2026-11-03T18:30:00.946566Z DEBUG engine::engine: Validating engine...
+2026-11-03T18:30:00.946636Z DEBUG engine::engine: Validation successfull!
+2026-11-03T18:30:00.958686Z DEBUG engine::engine: Executing kernel KernelID(0)
+2026-11-03T18:30:01.182397Z DEBUG engine::engine: Done

@@ -46,7 +46,7 @@ fn test_engine_compute_divergence(
         let dx_value = state.parameter_ref().get_param_f32(dx)?;
         let dy_value = state.parameter_ref().get_param_f32(dy)?;
 
-        let expected = cpu_validator::divergence_cpu(
+        let expected = cpu_validator::divergence::divergence_cpu(
             &u,
             &v,
             grid_size,
@@ -55,6 +55,7 @@ fn test_engine_compute_divergence(
         );
 
         let divergence = state.add_scalar_field(
+            "Divergence",
             SIUnitDimensions::div(&SIUnitDimensions::VELOCITY),
             grid_size,
         );

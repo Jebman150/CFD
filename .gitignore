@@ -44,6 +44,7 @@
 
 build
 logs
+.vscode
 
 # Added by cargo
 

@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use anyhow::Error;
 
-use crate::{GPUContext, ParameterLayout, SIUnitDimensions, ScalarFieldID, SimulationState, VectorFieldID, VectorFieldStorage::Scattered, engine::operations::{KernelOperation, parameter_validation::{ParameterRequirement, ParameterRequirementLayout}}, gpu::{init_helper, kernel::{ComputeKernel, LeafKernel}, kernel_resources::{BufferCopy, ParameterResource}}};
+use crate::{GPUContext, ParameterLayout, SIUnitDimensions, ScalarFieldID, SimulationState, VectorFieldID, VectorFieldStorage::Scattered, engine::operations::{KernelOperation, parameter_validation::{ParameterRequirement, ParameterRequirementLayout}}, gpu::{init_helper, kernel::{ComputeKernel, LeafKernel}, kernel_resources::ParameterResource}};
 
 
 
@@ -59,11 +59,11 @@ impl KernelOperation for VectorMagnitudeOperator {
 
         let parameters = ParameterResource::new(gpu_context, self.parameter_layout.clone());
 
-        Ok(Box::new(LeafKernel::new("Projection")
+        Ok(Box::new(LeafKernel::new("Magnitude calculation")
             .build_pipeline(
                 &gpu_context.device,
-                "shaders/projection.wgsl",
-                "projection",
+                "shaders/vector_magnitude.wgsl",
+                "vector_magnitude_calculation",
                 &layout_buffer_entries,
                 &vec![
                     (0, vec_x.get_buffer_ref()),

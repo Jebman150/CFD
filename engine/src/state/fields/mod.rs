@@ -65,7 +65,9 @@ impl SIUnitDimensions {
     }
 }
 
+#[derive(Debug)]
 pub struct FieldMetadata {
+    pub name: &'static str,
     pub si_unit: SIUnitDimensions,
     pub layout: Box<dyn GridLayout<2>>,
 }
@@ -81,7 +83,7 @@ pub struct Field {
 }
 
 impl Field {
-    pub fn new<T>(device: &Arc<Device>, si_unit: SIUnitDimensions, layout: Box<dyn GridLayout<2>>) -> Self 
+    pub fn new<T>(device: &Arc<Device>, name: &'static str, si_unit: SIUnitDimensions, layout: Box<dyn GridLayout<2>>) -> Self 
     where
         T: bytemuck::Pod
     {
@@ -89,7 +91,7 @@ impl Field {
         tracing::debug!("Creating field with {} elements", total_element_num);
         tracing::debug!("Dimensions: {:?}", layout.dimensions());
         Self {
-            metadata: FieldMetadata { si_unit, layout },
+            metadata: FieldMetadata { name, si_unit, layout },
             data: gpu::init_helper::create_storage_buffer::<T>(device, "Field buffer", total_element_num)
         }
     }

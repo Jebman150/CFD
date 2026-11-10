@@ -1,0 +1,8 @@
+Fixing local parameter index issues
+
+RESULTS:
+ - Mean: 5310
+ - Min: 5264
+ - Max: 5382
+ - Deviation: 36.810326
+ - Timeline: [5382, 5291, 5275, 5309, 5264, 5334, 5275, 5284, 5345, 5341]

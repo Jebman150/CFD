@@ -1,42 +1,14 @@
-use tracing::instrument;
-use winit::event_loop::EventLoop;
+use crate::{simulation_compilation::SimulationCompiler, simulation_description::SimulationDescription};
 
-use crate::application::Application;
+mod simulation_description;
+mod simulation_compilation;
 
-mod application;
-
-#[instrument]
-fn main() -> anyhow::Result<()> {
+fn main() {
     let _stdout_subscriber = tracing_subscriber::fmt::init();
-    tracing::info!("------- Initialization -------");
-    let mut app = match Application::new() {
-        Ok(app) => app,
-        Err(err) => {
-            tracing::error!("Could not initialize application. Error: {}", err);
-            return Err(err);
-        }
-    };
-    app.rebuild_scene();
+    let simulation_description = SimulationDescription::new();
 
-    puffin::set_scopes_on(true);
-
-    let server_addr =
-        format!("127.0.0.1:{}", puffin_http::DEFAULT_PORT);
-
-    let _puffin_server =
-        puffin_http::Server::new(&server_addr)
-            .expect("Failed to start Puffin server");
-    tracing::info!("Opened puffin server at {}", &server_addr);
-
-    tracing::info!("Rayon worker threads: {}", rayon::current_num_threads());
-
-    let event_loop = EventLoop::with_user_event().build()?;
-    tracing::info!("Started event loop");
-
-    tracing::info!("------- Main Loop -------");
-    event_loop.run_app(&mut app)?;
+    let compiler = SimulationCompiler::new();
+    compiler.compile_simulation(simulation_description);
 
 
-    tracing::info!("------- Program closed -------");
-    Ok(())
 }

@@ -1,7 +1,6 @@
 use std::{collections::HashMap, hash::Hash, sync::Arc};
 
 use anyhow::Error;
-use pollster::FutureExt;
 use tracing::instrument;
 use wgpu::{Device, Queue};
 
@@ -16,10 +15,6 @@ pub struct ScalarFieldID(pub usize);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct VectorFieldID(pub usize);
-
-pub struct Parameter {
-    value: f32,
-}
 
 pub struct SimulationState {
     gpu_device: Arc<Device>,
@@ -46,10 +41,10 @@ impl SimulationState {
         })
     }
 
-    pub fn add_scalar_field(&mut self, si_units: SIUnitDimensions, size: [usize; 2]) -> ScalarFieldID {
+    pub fn add_scalar_field(&mut self, name: &'static str, si_units: SIUnitDimensions, size: [usize; 2]) -> ScalarFieldID {
         let new_id = ScalarFieldID(self.scalar_id_counter);
         let layout = fields::layout::ScalarLayout::new(size);
-        self.scalar_fields.insert(new_id, Field::new::<f32>(&self.gpu_device, si_units, Box::new(layout)));
+        self.scalar_fields.insert(new_id, Field::new::<f32>(&self.gpu_device, name, si_units, Box::new(layout)));
         tracing::debug!("Inserted new scalar field with id {}", new_id.0);
         tracing::debug!(" - SI Units:    {}", si_units);
         tracing::debug!(" - Size:        {:?}", size);
@@ -57,11 +52,11 @@ impl SimulationState {
         new_id
     }
 
-    pub fn add_vector_field(&mut self, si_units: SIUnitDimensions, size: [usize; 2]) -> VectorFieldID {
+    pub fn add_vector_field(&mut self, name: &'static str, si_units: SIUnitDimensions, size: [usize; 2]) -> VectorFieldID {
         let new_id = VectorFieldID(self.vector_id_counter);
         let layout = fields::layout::VectorLayout::new(size, 0);
         self.vector_fields.insert(new_id, VectorFieldStorage::Collocated(
-            Field::new::<[f32; 2]>(&self.gpu_device, si_units, Box::new(layout))
+            Field::new::<[f32; 2]>(&self.gpu_device, name, si_units, Box::new(layout))
         ));
 
         tracing::debug!("Inserted new collocated vector field with id {}", new_id.0);
@@ -71,7 +66,7 @@ impl SimulationState {
         new_id
     }
 
-    pub fn add_scattered_vector_field(&mut self, si_units: SIUnitDimensions, size: [usize; 2]) -> VectorFieldID {
+    pub fn add_scattered_vector_field(&mut self, name: &'static str, si_units: SIUnitDimensions, size: [usize; 2]) -> VectorFieldID {
         let new_id = VectorFieldID(self.vector_id_counter);
 
         let u_layout = fields::layout::VectorLayout::new(size, 0);
@@ -80,8 +75,8 @@ impl SimulationState {
         self.vector_fields.insert(
             new_id,
             VectorFieldStorage::Scattered([
-                Field::new::<f32>(&self.gpu_device, si_units, Box::new(u_layout.clone())),
-                Field::new::<f32>(&self.gpu_device, si_units, Box::new(v_layout.clone())),
+                Field::new::<f32>(&self.gpu_device, name, si_units, Box::new(u_layout.clone())),
+                Field::new::<f32>(&self.gpu_device, name, si_units, Box::new(v_layout.clone())),
             ])
         );
 
@@ -144,5 +139,13 @@ impl SimulationState {
         };
         field.write_buffer(queue, data);
         Ok(())
+    }
+
+    pub fn iter_scalar_field_ids(&self) -> impl Iterator<Item = &ScalarFieldID> {
+        self.scalar_fields.keys().into_iter()
+    }
+
+    pub fn iter_vector_field_ids(&self) -> impl Iterator<Item = &VectorFieldID> {
+        self.vector_fields.keys().into_iter()
     }
 }

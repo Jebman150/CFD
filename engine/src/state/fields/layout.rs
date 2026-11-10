@@ -1,4 +1,6 @@
-pub trait GridLayout<const D: usize> {
+use std::fmt::Debug;
+
+pub trait GridLayout<const D: usize>: Debug {
     fn dimensions(&self) -> [usize; D];
     fn stride(&self) -> [usize; D];
     fn total_count(&self) -> usize {

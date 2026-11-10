@@ -51,7 +51,7 @@ fn test_engine_scalar_advection(
         let dy_value = state.parameter_ref().get_param_f32(dy)?;
         let dt_value = state.parameter_ref().get_param_f32(delta_t)?;
 
-        let expected = cpu_validator::scalar_advection_cpu(
+        let expected = cpu_validator::scalar_advection::scalar_advection_cpu(
             &u,
             &v,
             &test_field_values,
@@ -62,6 +62,7 @@ fn test_engine_scalar_advection(
         );
 
         let test_scalar_field = state.add_scalar_field(
+            "TestField",
             SIUnitDimensions::NO_UNIT,
             grid_size,
         );

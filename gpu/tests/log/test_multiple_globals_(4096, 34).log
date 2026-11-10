@@ -1,0 +1,120 @@
+2026-11-08T23:07:45.940603Z DEBUG new: gpu::core::wgpu_context: Creating GPU instance
+2026-11-08T23:07:45.982922Z DEBUG new: gpu::core::wgpu_context: Found GPU adapter
+2026-11-08T23:07:46.007987Z DEBUG new: gpu::core::wgpu_context: Found GPU device
+2026-11-08T23:07:46.009370Z DEBUG gpu::core: Generated kernel layout (reduce_partial): 
+KernelLayoutDefinition:
+ | KernelBindGroup { index: 0, bindings: [KernelBinding { index: 0, source: StorageResource { name: "a", access: ReadOnly, element_type: F32 } }, KernelBinding { index: 1, source: StorageResource { name: "b", access: ReadWrite, element_type: F32 } }] }
+ | KernelBindGroup { index: 1, bindings: [KernelBinding { index: 0, source: GlobalParameterIndexBuffer { parameters: [ParameterOffset { name: "n", offset: 0 }] } }] }
+ | KernelBindGroup { index: 2, bindings: [KernelBinding { index: 0, source: GlobalParameterBuffer { parameter_type: U32 } }] }
+
+2026-11-08T23:07:46.009414Z DEBUG gpu::core: Generated shader code for kernel reduce_partial: 
+@group(0) @binding(0)
+var<storage, read> a: array<f32>;
+
+@group(0) @binding(1)
+var<storage, read_write> b: array<f32>;
+
+@group(1) @binding(0)
+var<storage, read> scalar_indices: array<u32>;
+
+@group(2) @binding(0)
+var<storage, read_write> u32state: array<u32>;
+
+var<workgroup> cache: array<f32, 64>;
+@compute @workgroup_size (64, 1, 1)
+fn main(
+@builtin(global_invocation_id) glob_i: vec3<u32>,
+@builtin(local_invocation_id) i: vec3<u32>,
+@builtin(workgroup_id) group_id: vec3<u32>,
+){
+    cache [i.x] = 0.0; if (glob_i.x < u32state [scalar_indices [0]])
+    { cache [i.x] = a [glob_i.x]; } workgroupBarrier(); var stride = 32u; loop
+    {
+        if (i.x < stride) { cache [i.x] += cache [i.x + stride]; }
+        workgroupBarrier(); if (stride == 1u) { break; } stride /= 2u;
+    } if (i.x == 0u) { b [group_id.x] = cache [0]; }
+}
+2026-11-08T23:07:46.010459Z DEBUG gpu::core::compute_shader_manager: Compiling kernel reduce_partial:
+2026-11-08T23:07:46.010476Z DEBUG gpu::core::compute_shader_manager: Generating wgpu layout
+2026-11-08T23:07:46.026452Z DEBUG gpu::core: Generated kernel layout (update_n): 
+KernelLayoutDefinition:
+ | KernelBindGroup { index: 0, bindings: [] }
+ | KernelBindGroup { index: 1, bindings: [KernelBinding { index: 0, source: GlobalParameterIndexBuffer { parameters: [ParameterOffset { name: "n", offset: 0 }] } }] }
+ | KernelBindGroup { index: 2, bindings: [KernelBinding { index: 0, source: GlobalParameterBuffer { parameter_type: U32 } }] }
+
+2026-11-08T23:07:46.026489Z DEBUG gpu::core: Generated shader code for kernel update_n: 
+@group(1) @binding(0)
+var<storage, read> scalar_indices: array<u32>;
+
+@group(2) @binding(0)
+var<storage, read_write> u32state: array<u32>;
+
+@compute @workgroup_size (1, 1, 1)
+fn main(
+@builtin(global_invocation_id) i: vec3<u32>,
+){
+    if (i.x != 0) { return; } u32state [scalar_indices [0]] =
+    (u32state [scalar_indices [0]] + 63u) / 64u;
+}
+2026-11-08T23:07:46.026977Z DEBUG gpu::core::compute_shader_manager: Compiling kernel update_n:
+2026-11-08T23:07:46.026995Z DEBUG gpu::core::compute_shader_manager: Generating wgpu layout
+2026-11-08T23:07:46.027351Z DEBUG gpu::core: Generated kernel layout (reduce_finish): 
+KernelLayoutDefinition:
+ | KernelBindGroup { index: 0, bindings: [KernelBinding { index: 0, source: StorageResource { name: "a", access: ReadOnly, element_type: F32 } }] }
+ | KernelBindGroup { index: 1, bindings: [KernelBinding { index: 0, source: GlobalParameterIndexBuffer { parameters: [ParameterOffset { name: "n", offset: 0 }, ParameterOffset { name: "out", offset: 1 }] } }] }
+ | KernelBindGroup { index: 2, bindings: [KernelBinding { index: 0, source: GlobalParameterBuffer { parameter_type: F32 } }, KernelBinding { index: 1, source: GlobalParameterBuffer { parameter_type: U32 } }] }
+
+2026-11-08T23:07:46.027395Z DEBUG gpu::core: Generated shader code for kernel reduce_finish: 
+@group(0) @binding(0)
+var<storage, read> a: array<f32>;
+
+@group(1) @binding(0)
+var<storage, read> scalar_indices: array<u32>;
+
+@group(2) @binding(0)
+var<storage, read_write> f32state: array<f32>;
+
+@group(2) @binding(1)
+var<storage, read_write> u32state: array<u32>;
+
+var<workgroup> cache: array<f32, 64>;
+@compute @workgroup_size (64, 1, 1)
+fn main(
+@builtin(global_invocation_id) glob_i: vec3<u32>,
+@builtin(local_invocation_id) i: vec3<u32>,
+@builtin(workgroup_id) group_id: vec3<u32>,
+){
+    cache [i.x] = 0.0; if (glob_i.x < u32state [scalar_indices [0]])
+    { cache [i.x] = a [glob_i.x]; } workgroupBarrier(); var stride = 32u; loop
+    {
+        if (i.x < stride) { cache [i.x] += cache [i.x + stride]; }
+        workgroupBarrier(); if (stride == 1u) { break; } stride /= 2u;
+    } if (glob_i.x == 0u) { f32state [scalar_indices [1]] = cache [0]; }
+}
+2026-11-08T23:07:46.028454Z DEBUG gpu::core::compute_shader_manager: Compiling kernel reduce_finish:
+2026-11-08T23:07:46.028471Z DEBUG gpu::core::compute_shader_manager: Generating wgpu layout
+2026-11-08T23:07:46.029160Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found resource for a and bound to group 0, binding 0
+2026-11-08T23:07:46.029178Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found resource for b and bound to group 0, binding 1
+2026-11-08T23:07:46.029193Z DEBUG gpu::core::execution_plan::planner: Finished recording of execution plan:
+2026-11-08T23:07:46.029206Z DEBUG gpu::core::execution_plan::planner:  0. Planned kernel reduce_partial
+2026-11-08T23:07:46.029217Z DEBUG gpu::core::execution_plan::planner: Finishing kernel reduce_partial,
+2026-11-08T23:07:46.029228Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 0 binding 0,
+2026-11-08T23:07:46.029236Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 0 binding 1,
+2026-11-08T23:07:46.029242Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 2 binding 0,
+2026-11-08T23:07:46.029252Z DEBUG gpu::core::execution_plan::planner: Created global index buffer.
+2026-11-08T23:07:46.029315Z DEBUG gpu::core::execution_plan::planner: Added binding 0 for global indices
+2026-11-08T23:07:46.030654Z DEBUG gpu::core::execution_plan::planner: Finished recording of execution plan:
+2026-11-08T23:07:46.030672Z DEBUG gpu::core::execution_plan::planner:  0. Planned kernel update_n
+2026-11-08T23:07:46.030680Z DEBUG gpu::core::execution_plan::planner: Finishing kernel update_n,
+2026-11-08T23:07:46.030687Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 2 binding 0,
+2026-11-08T23:07:46.030695Z DEBUG gpu::core::execution_plan::planner: Created global index buffer.
+2026-11-08T23:07:46.039884Z DEBUG gpu::core::execution_plan::planner: Added binding 0 for global indices
+2026-11-08T23:07:46.043167Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found resource for a and bound to group 0, binding 0
+2026-11-08T23:07:46.043202Z DEBUG gpu::core::execution_plan::planner: Finished recording of execution plan:
+2026-11-08T23:07:46.043216Z DEBUG gpu::core::execution_plan::planner:  0. Planned kernel reduce_finish
+2026-11-08T23:07:46.043227Z DEBUG gpu::core::execution_plan::planner: Finishing kernel reduce_finish,
+2026-11-08T23:07:46.043238Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 0 binding 0,
+2026-11-08T23:07:46.043251Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 2 binding 0,
+2026-11-08T23:07:46.043265Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 2 binding 1,
+2026-11-08T23:07:46.043274Z DEBUG gpu::core::execution_plan::planner: Created global index buffer.
+2026-11-08T23:07:46.045386Z DEBUG gpu::core::execution_plan::planner: Added binding 0 for global indices
