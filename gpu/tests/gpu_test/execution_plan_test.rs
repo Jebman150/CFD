@@ -55,7 +55,7 @@ impl ExecutionPlanEnvironment {
         }
     }
 
-    pub fn get_resources(&self, forward: bool) -> Vec<ShaderArg<'_>> {
+    pub fn get_resources(&self, forward: bool) -> Vec<ShaderArg> {
         if forward {
             resources!(
                 a: &self.a,
@@ -69,7 +69,7 @@ impl ExecutionPlanEnvironment {
         }
     }
 
-    pub fn partial_args(&self, forward: bool, n: u32) -> KernelArguments<'_> {
+    pub fn partial_args(&self, forward: bool, n: u32) -> KernelArguments {
         KernelArguments {
             resources: self.get_resources(forward),
             parameters: params!(n: n),
@@ -77,7 +77,7 @@ impl ExecutionPlanEnvironment {
         }
     }
 
-    pub fn get_finish_resource(&self, forward: bool) -> Vec<ShaderArg<'_>> {
+    pub fn get_finish_resource(&self, forward: bool) -> Vec<ShaderArg> {
         if forward {
             resources!(
                 a: &self.a,
@@ -89,7 +89,7 @@ impl ExecutionPlanEnvironment {
         }
     }
 
-    pub fn finish_args(&self, forward: bool, n: u32) -> KernelArguments<'_> {
+    pub fn finish_args(&self, forward: bool, n: u32) -> KernelArguments {
         KernelArguments {
             resources: self.get_finish_resource(forward),
             parameters: params!(n: n),

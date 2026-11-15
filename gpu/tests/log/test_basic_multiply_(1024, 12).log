@@ -1,0 +1,34 @@
+2026-11-12T14:19:14.418425Z DEBUG new: gpu::core::wgpu_context: Creating GPU instance
+2026-11-12T14:19:14.425875Z DEBUG new: gpu::core::wgpu_context: Found GPU adapter
+2026-11-12T14:19:14.496291Z DEBUG new: gpu::core::wgpu_context: Found GPU device
+2026-11-12T14:19:14.498400Z DEBUG gpu::core: Generated kernel layout (multiply): 
+KernelLayoutDefinition:
+ | KernelBindGroup { index: 0, bindings: [KernelBinding { index: 0, source: StorageResource { name: "a", access: ReadOnly, element_type: F32 } }, KernelBinding { index: 1, source: StorageResource { name: "b", access: ReadWrite, element_type: F32 } }] }
+ | KernelBindGroup { index: 1, bindings: [] }
+ | KernelBindGroup { index: 2, bindings: [] }
+
+2026-11-12T14:19:14.498443Z DEBUG gpu::core: Generated shader code for kernel multiply: 
+@group(0) @binding(0)
+var<storage, read> a: array<f32>;
+
+@group(0) @binding(1)
+var<storage, read_write> b: array<f32>;
+
+@compute @workgroup_size (64, 1, 1)
+fn main(
+@builtin(global_invocation_id) i: vec3<u32>,
+){ b [i.x] *= a [i.x]; }
+2026-11-12T14:19:14.499063Z DEBUG gpu::core::compute_shader_manager: Compiling kernel multiply:
+2026-11-12T14:19:14.499082Z DEBUG gpu::core::compute_shader_manager: Generating wgpu layout
+2026-11-12T14:19:14.507492Z DEBUG gpu::core::execution_plan::planner: Preparing kernel multiply for execution plan...
+2026-11-12T14:19:14.507518Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found resource for a and bound to group 0, binding 0
+2026-11-12T14:19:14.507530Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found resource for b and bound to group 0, binding 1
+2026-11-12T14:19:14.507543Z DEBUG gpu::core::execution_plan::planner: Planning dispatch of (64, 1, 1) groups
+2026-11-12T14:19:14.507556Z DEBUG gpu::core::execution_plan::planner: Finished recording of execution plan:
+2026-11-12T14:19:14.507564Z DEBUG gpu::core::execution_plan::planner:  0. Planned operation Dispatch of kernel multiply
+2026-11-12T14:19:14.507574Z DEBUG gpu::core::execution_plan::planner: Finishing kernel multiply,
+2026-11-12T14:19:14.507583Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 0 binding 0,
+2026-11-12T14:19:14.507593Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 0 binding 1,
+2026-11-12T14:19:14.507846Z DEBUG gpu::core::execution_plan::plan: Start of compute pass
+2026-11-12T14:19:14.507877Z DEBUG gpu::core::execution_plan::plan: Dispatched multiply
+2026-11-12T14:19:14.507888Z DEBUG gpu::core::execution_plan::plan: End of compute pass

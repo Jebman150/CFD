@@ -17,6 +17,7 @@ pub use resources::KernelArguments;
 pub use core::GPU;
 pub use core::ComputeKernelID;
 pub use core::execution_plan::plan::ExecutionPlan;
+pub use core::execution_plan::planner::ExecutionPlanner;
 
 
 #[macro_export]
@@ -40,7 +41,7 @@ macro_rules! global_params {
             $(
                 NamedGlobalParam {
                     name: stringify!($name),
-                    indexable: $gpu_scalar,
+                    indexable: Box::new($gpu_scalar.clone()),
                 }
             ),*
         ]
@@ -54,7 +55,7 @@ macro_rules! resources {
             $(
                 ShaderArg {
                     name: stringify!($name),
-                    resource: $value,
+                    resource: Box::new($value.clone()),
                 }
             ),*
         ]

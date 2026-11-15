@@ -78,7 +78,7 @@ impl MultipleParameterEnvironment {
         }
     }
 
-    pub fn kernel_args(&self) -> KernelArguments<'_> {
+    pub fn kernel_args(&self) -> KernelArguments {
         KernelArguments {
             resources: resources!(
                 a_arr: &self.a_arr,
@@ -285,7 +285,7 @@ impl MultipleGlobalsEnvironment {
         }
     }
 
-    pub fn kernel_args(&self) -> KernelArguments<'_> {
+    pub fn kernel_args(&self) -> KernelArguments {
         KernelArguments {
             resources: resources!(
                 a_arr: &self.a_arr,

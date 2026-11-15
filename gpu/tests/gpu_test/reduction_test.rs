@@ -56,7 +56,7 @@ impl ReductionEnvironment {
         }
     }
 
-    pub fn get_resources(&self, forward: bool) -> Vec<ShaderArg<'_>> {
+    pub fn get_resources(&self, forward: bool) -> Vec<ShaderArg> {
         if forward {
             resources!(
                 a: &self.a,
@@ -70,7 +70,7 @@ impl ReductionEnvironment {
         }
     }
 
-    pub fn partial_args(&self, forward: bool) -> KernelArguments<'_> {
+    pub fn partial_args(&self, forward: bool) -> KernelArguments {
         KernelArguments {
             resources: self.get_resources(forward),
             parameters: params!(),
@@ -80,7 +80,7 @@ impl ReductionEnvironment {
         }
     }
 
-    pub fn update_n_args(&self) -> KernelArguments<'_> {
+    pub fn update_n_args(&self) -> KernelArguments {
         KernelArguments {
             resources: resources!(),
             parameters: params!(),
@@ -89,7 +89,7 @@ impl ReductionEnvironment {
         }
     }
 
-    pub fn get_finish_resource(&self, forward: bool) -> Vec<ShaderArg<'_>> {
+    pub fn get_finish_resource(&self, forward: bool) -> Vec<ShaderArg> {
         if forward {
             resources!(
                 a: &self.a,
@@ -101,7 +101,7 @@ impl ReductionEnvironment {
         }
     }
 
-    pub fn finish_args(&self, forward: bool) -> KernelArguments<'_> {
+    pub fn finish_args(&self, forward: bool) -> KernelArguments {
         KernelArguments {
             resources: self.get_finish_resource(forward),
             parameters: params!(),

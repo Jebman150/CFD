@@ -4,12 +4,14 @@ use wgpu::{BufferUsages, util::{BufferInitDescriptor, DeviceExt}};
 
 use crate::kernel_definition::ResourceAccess;
 
-pub trait GPUResource {
+pub trait GPUResource: std::fmt::Debug {
     fn buffer_ref(&self) -> &wgpu::Buffer;
+    fn clone_box(&self) -> Box<dyn GPUResource>;
 }
 
-pub trait GPUIndexable {
+pub trait GPUIndexable: std::fmt::Debug {
     fn get_index(&self) -> u32;
+    fn clone_box(&self) -> Box<dyn GPUIndexable>;
 }
 
 #[derive(Debug, Clone)]
@@ -84,8 +86,13 @@ where
     fn buffer_ref(&self) -> &wgpu::Buffer {
         &self.buffer
     }
+    
+    fn clone_box(&self) -> Box<dyn GPUResource> {
+        Box::new(self.clone())
+    }
 }
 
+#[derive(Debug, Clone)]
 pub struct GPUScalarBuffer {
     buffer: wgpu::Buffer,
     element_size: u64,
@@ -155,9 +162,13 @@ impl GPUResource for GPUScalarBuffer {
     fn buffer_ref(&self) -> &wgpu::Buffer {
         &self.buffer
     }
+    
+    fn clone_box(&self) -> Box<dyn GPUResource> {
+        Box::new(self.clone())
+    }
 }
 
-#[derive(Clone)]
+#[derive(Debug, Clone)]
 pub struct GPUScalar<T> {
     global_storage_index: u32,
     _datatype: PhantomData<T>
@@ -172,13 +183,18 @@ impl<T> GPUScalar<T> {
     }
 }
 
-impl<T> GPUIndexable for GPUScalar<T> {
+impl<T: std::fmt::Debug + Clone + 'static> GPUIndexable for GPUScalar<T> {
     fn get_index(&self) -> u32 {
         self.global_storage_index
     }
+    
+    fn clone_box(&self) -> Box<dyn GPUIndexable> {
+        Box::new(self.clone())
+    }
+    
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum ParamValue {
     U32(u32),
     I32(i32),
@@ -203,24 +219,39 @@ impl From<i32> for ParamValue {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct NamedParam {
     pub name: &'static str,
     pub value: ParamValue,
 }
 
-pub struct NamedGlobalParam<'a> {
+#[derive(Debug, Clone)]
+pub struct NamedGlobalParam {
     pub name: &'static str,
-    pub indexable: &'a dyn GPUIndexable,
+    pub indexable: Box<dyn GPUIndexable>,
 }
 
-pub struct ShaderArg<'a> {
-    pub name: &'static str,
-    pub resource: &'a dyn GPUResource,
+impl Clone for Box<dyn GPUIndexable> {
+    fn clone(&self) -> Self {
+        self.clone_box()
+    }
 }
 
-pub struct KernelArguments<'a> {
-    pub resources: Vec<ShaderArg<'a>>,
+#[derive(Debug, Clone)]
+pub struct ShaderArg {
+    pub name: &'static str,
+    pub resource: Box<dyn GPUResource>,
+}
+
+impl Clone for Box<dyn GPUResource> {
+    fn clone(&self) -> Self {
+        self.clone_box()
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct KernelArguments {
+    pub resources: Vec<ShaderArg>,
     pub parameters: Vec<NamedParam>,
-    pub globals: Vec<NamedGlobalParam<'a>>,
+    pub globals: Vec<NamedGlobalParam>,
 }

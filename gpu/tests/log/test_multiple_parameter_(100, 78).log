@@ -1,13 +1,13 @@
-2026-11-08T23:06:26.659730Z DEBUG new: gpu::core::wgpu_context: Creating GPU instance
-2026-11-08T23:06:26.702065Z DEBUG new: gpu::core::wgpu_context: Found GPU adapter
-2026-11-08T23:06:26.722118Z DEBUG new: gpu::core::wgpu_context: Found GPU device
-2026-11-08T23:06:26.722506Z DEBUG gpu::core: Generated kernel layout (multiple_parameter_test): 
+2026-11-12T14:19:14.022559Z DEBUG new: gpu::core::wgpu_context: Creating GPU instance
+2026-11-12T14:19:14.093579Z DEBUG new: gpu::core::wgpu_context: Found GPU adapter
+2026-11-12T14:19:14.231965Z DEBUG new: gpu::core::wgpu_context: Found GPU device
+2026-11-12T14:19:14.232605Z DEBUG gpu::core: Generated kernel layout (multiple_parameter_test): 
 KernelLayoutDefinition:
  | KernelBindGroup { index: 0, bindings: [KernelBinding { index: 0, source: StorageResource { name: "a_arr", access: ReadOnly, element_type: F32 } }, KernelBinding { index: 1, source: StorageResource { name: "b_arr", access: ReadWrite, element_type: F32 } }] }
  | KernelBindGroup { index: 1, bindings: [KernelBinding { index: 0, source: LocalParameterBuffer { parameter_type: F32, parameters: [ParameterOffset { name: "a", offset: 0 }, ParameterOffset { name: "b", offset: 1 }, ParameterOffset { name: "d", offset: 2 }, ParameterOffset { name: "c", offset: 3 }], size: 4 } }, KernelBinding { index: 1, source: LocalParameterIndexUniform { element_type: F32 } }] }
  | KernelBindGroup { index: 2, bindings: [] }
 
-2026-11-08T23:06:26.722568Z DEBUG gpu::core: Generated shader code for kernel multiple_parameter_test: 
+2026-11-12T14:19:14.232720Z DEBUG gpu::core: Generated shader code for kernel multiple_parameter_test: 
 @group(0) @binding(0)
 var<storage, read> a_arr: array<f32>;
 
@@ -29,19 +29,26 @@ fn main(
     (f32param [f32local_index_offset + 1] + f32param
     [f32local_index_offset + 3]) * f32param [f32local_index_offset + 2]);
 }
-2026-11-08T23:06:26.723398Z DEBUG gpu::core::compute_shader_manager: Compiling kernel multiple_parameter_test:
-2026-11-08T23:06:26.723421Z DEBUG gpu::core::compute_shader_manager: Generating wgpu layout
-2026-11-08T23:06:26.731686Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found resource for a_arr and bound to group 0, binding 0
-2026-11-08T23:06:26.731716Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found resource for b_arr and bound to group 0, binding 1
-2026-11-08T23:06:26.731735Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found parameter for a and bound to group 1, binding 0, offset 0
-2026-11-08T23:06:26.731755Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found parameter for b and bound to group 1, binding 0, offset 1
-2026-11-08T23:06:26.731776Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found parameter for d and bound to group 1, binding 0, offset 2
-2026-11-08T23:06:26.731797Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found parameter for c and bound to group 1, binding 0, offset 3
-2026-11-08T23:06:26.731951Z DEBUG gpu::core::execution_plan::planner: Finished recording of execution plan:
-2026-11-08T23:06:26.731983Z DEBUG gpu::core::execution_plan::planner:  0. Planned kernel multiple_parameter_test
-2026-11-08T23:06:26.732009Z DEBUG gpu::core::execution_plan::planner: Created parameter arena for type f32 with size 16 bytes, initialized with [56, 9, 34, 64, 56, 9, 34, 64, 56, 9, 34, 64, 56, 9, 34, 64].
-2026-11-08T23:06:26.732139Z DEBUG gpu::core::execution_plan::planner: Finishing kernel multiple_parameter_test,
-2026-11-08T23:06:26.732171Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 0 binding 0,
-2026-11-08T23:06:26.732189Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 0 binding 1,
-2026-11-08T23:06:26.732215Z DEBUG gpu::core::execution_plan::planner: Added binding 0 for parameter buffer of type f32
-2026-11-08T23:06:26.732243Z DEBUG gpu::core::execution_plan::planner: Added binding 1 for parameter indices of type f32
+2026-11-12T14:19:14.234343Z DEBUG gpu::core::compute_shader_manager: Compiling kernel multiple_parameter_test:
+2026-11-12T14:19:14.234378Z DEBUG gpu::core::compute_shader_manager: Generating wgpu layout
+2026-11-12T14:19:14.264529Z DEBUG gpu::core::execution_plan::planner: Preparing kernel multiple_parameter_test for execution plan...
+2026-11-12T14:19:14.264699Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found resource for a_arr and bound to group 0, binding 0
+2026-11-12T14:19:14.264838Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found resource for b_arr and bound to group 0, binding 1
+2026-11-12T14:19:14.264986Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found parameter for a and bound to group 1, binding 0, offset 0
+2026-11-12T14:19:14.265080Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found parameter for b and bound to group 1, binding 0, offset 1
+2026-11-12T14:19:14.265208Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found parameter for d and bound to group 1, binding 0, offset 2
+2026-11-12T14:19:14.265249Z DEBUG gpu::core::kernel_preperation::argument_resolving: Found parameter for c and bound to group 1, binding 0, offset 3
+2026-11-12T14:19:14.265306Z DEBUG gpu::core::execution_plan::planner: Uploading local parameter data: [1075972408, 1075972408, 1075972408, 1075972408]
+2026-11-12T14:19:14.265382Z DEBUG gpu::core::execution_plan::planner: Uploading local index offset of 0 for type f32
+2026-11-12T14:19:14.265718Z DEBUG gpu::core::execution_plan::planner: Planning dispatch of (64, 1, 1) groups
+2026-11-12T14:19:14.265798Z DEBUG gpu::core::execution_plan::planner: Finished recording of execution plan:
+2026-11-12T14:19:14.265847Z DEBUG gpu::core::execution_plan::planner:  0. Planned operation Dispatch of kernel multiple_parameter_test
+2026-11-12T14:19:14.265911Z DEBUG gpu::core::execution_plan::planner: Created parameter arena for type f32 with size 16 bytes, initialized with [56, 9, 34, 64, 56, 9, 34, 64, 56, 9, 34, 64, 56, 9, 34, 64].
+2026-11-12T14:19:14.266106Z DEBUG gpu::core::execution_plan::planner: Finishing kernel multiple_parameter_test,
+2026-11-12T14:19:14.266168Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 0 binding 0,
+2026-11-12T14:19:14.266202Z DEBUG gpu::core::execution_plan::planner: Resolved resource for group 0 binding 1,
+2026-11-12T14:19:14.266283Z DEBUG gpu::core::execution_plan::planner: Added binding 0 for parameter buffer of type f32
+2026-11-12T14:19:14.266339Z DEBUG gpu::core::execution_plan::planner: Added binding 1 for parameter indices of type f32
+2026-11-12T14:19:14.267319Z DEBUG gpu::core::execution_plan::plan: Start of compute pass
+2026-11-12T14:19:14.267422Z DEBUG gpu::core::execution_plan::plan: Dispatched multiple_parameter_test
+2026-11-12T14:19:14.267471Z DEBUG gpu::core::execution_plan::plan: End of compute pass

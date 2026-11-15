@@ -58,7 +58,7 @@ impl MultiplyEnvironment {
         }
     }
 
-    pub fn kernel_args(&self) -> KernelArguments<'_> {
+    pub fn kernel_args(&self) -> KernelArguments {
         KernelArguments {
             resources: resources!(
                 a: &self.a,

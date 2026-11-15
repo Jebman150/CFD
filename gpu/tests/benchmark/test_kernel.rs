@@ -2,7 +2,7 @@ use gpu::*;
 use gpu::kernel_definition::*;
 use gpu_macros::compute_kernel;
 
-fn get_resources<'a>(forward: bool, a: &'a GPUArray<f32>, b: &'a GPUArray<f32>) -> Vec<ShaderArg<'a>> {
+fn get_resources(forward: bool, a: &GPUArray<f32>, b: &GPUArray<f32>) -> Vec<ShaderArg> {
     if forward {
         resources!(
             a: a,
@@ -16,7 +16,7 @@ fn get_resources<'a>(forward: bool, a: &'a GPUArray<f32>, b: &'a GPUArray<f32>) 
     }
 }
 
-pub fn partial_args<'a>(forward: bool, a: &'a GPUArray<f32>, b: &'a GPUArray<f32>, n: u32) -> KernelArguments<'a> {
+pub fn partial_args(forward: bool, a: &GPUArray<f32>, b: &GPUArray<f32>, n: u32) -> KernelArguments {
     KernelArguments {
         resources: get_resources(forward, a, b),
         parameters: params!(n: n),
@@ -24,7 +24,7 @@ pub fn partial_args<'a>(forward: bool, a: &'a GPUArray<f32>, b: &'a GPUArray<f32
     }
 }
 
-pub fn get_finish_resource<'a>(forward: bool, a: &'a GPUArray<f32>, b: &'a GPUArray<f32>) -> Vec<ShaderArg<'a>> {
+pub fn get_finish_resource(forward: bool, a: &GPUArray<f32>, b: &GPUArray<f32>) -> Vec<ShaderArg> {
     if forward {
         resources!(
             a: a,
@@ -36,7 +36,7 @@ pub fn get_finish_resource<'a>(forward: bool, a: &'a GPUArray<f32>, b: &'a GPUAr
     }
 }
 
-pub fn finish_args<'a>(forward: bool, a: &'a GPUArray<f32>, b: &'a GPUArray<f32>, n: u32, out: &'a GPUScalar<f32>) -> KernelArguments<'a> {
+pub fn finish_args(forward: bool, a: &GPUArray<f32>, b: &GPUArray<f32>, n: u32, out: &GPUScalar<f32>) -> KernelArguments {
     KernelArguments {
         resources: get_finish_resource(forward, a, b),
         parameters: params!(n: n),
