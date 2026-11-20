@@ -1,18 +1,19 @@
 use std::{collections::HashMap, sync::Arc};
 
-use crate::{execution_planner::{execution_graph::{ExecutionGraph, NodeID, Operation}, execution_plan::{BufferAllocation, BufferID, ExecutionPlan, PlannedNode}}, maths::{equations::EquationDef, expressions::{ExprNode, Expression, StorageType}}};
+
+use crate::{execution_planner::execution_plan::{BufferID, ExecutionPlan, Operation}, maths::{boundary_conditions::BoundaryConditionDef, equations::{EquationDef, EquationLhs}, expressions::{ExprKind, ExprNode, Expression, StorageType}}};
 
 
 
 pub struct GraphBuilder {
-    graph: ExecutionGraph,
-    node_map: HashMap<usize, NodeID>,
+    plan: ExecutionPlan,
+    node_map: HashMap<usize, BufferID>,
 }
 
 impl GraphBuilder {
     pub fn new() -> Self {
         Self {
-            graph: ExecutionGraph::new(),
+            plan: ExecutionPlan::new(),
             node_map: HashMap::new(),
         }
     }
@@ -20,139 +21,142 @@ impl GraphBuilder {
     fn compile_expr_node(
         &mut self,
         expr: &Arc<ExprNode>,
-    ) -> NodeID {
+    ) -> BufferID {
         let key = Arc::as_ptr(expr) as usize;
 
         if let Some(id) = self.node_map.get(&key) {
             return *id;
         }
 
-        let mut output = StorageType::Temporary; 
+        let mut storage_type = StorageType::Temporary; 
 
-        let (operation, inputs) = match expr.as_ref() {
-            ExprNode::Field(id, val_type, label) => {
-                tracing::info!("Found input operation for field id ({}) of type {:?}.", id.0, val_type);
-                output = StorageType::Persistent { label: label.to_string() };
-                (Operation::Input(*id, *val_type), vec![])
+        let (operation, inputs) = match &expr.kind {
+            ExprKind::Field(id, label) => {
+                tracing::info!("Found input operation for field id ({}).", id.0);
+                storage_type = StorageType::Persistent { label: label.to_string() };
+                tracing::info!("Creating buffer with label {}", label);
+                (Operation::Input(*id), vec![])
             }
 
-            ExprNode::Divergence(input) => {
-                let input_id = self.compile_expr_node(input);
+            ExprKind::Divergence(input) => self.compile_unary("divergence", Operation::Divergence, input),
+            ExprKind::Laplacian(input) => self.compile_unary("laplacian", Operation::Laplacian, input),
+            ExprKind::Gradient(input) => self.compile_unary("gradient", Operation::Gradient, input),
 
-                tracing::info!("Found divergence operation from node ({}).", input_id.0);
-
-                (Operation::Divergence, vec![input_id])
-            }
-
-            ExprNode::Laplacian(input) => {
-                let input_id = self.compile_expr_node(input);
-
-                tracing::info!("Found laplacian operation from node ({}).", input_id.0);
-
-                (Operation::Laplacian, vec![input_id])
-            }
-
-            ExprNode::Gradient(input) => {
-                let input_id = self.compile_expr_node(input);
-
-                tracing::info!("Found gradient operation from node ({}).", input_id.0);
-
-                (Operation::Gradient, vec![input_id])
-            }
+            ExprKind::Neg(input) => self.compile_unary("negation", Operation::Neg, input),
+            ExprKind::Scale(input, factor) => self.compile_unary("scaling", Operation::Scale(*factor), input),
+            ExprKind::Add(lhs, rhs) => self.compile_binary("adding", Operation::Add, lhs, rhs),
+            ExprKind::Sub(lhs, rhs) => self.compile_binary("subtracting", Operation::Sub, lhs, rhs),
+            ExprKind::Mul(lhs, rhs) => self.compile_binary("multiplying", Operation::Mul, lhs, rhs)
         };
 
-        let id = self.graph.add_node(operation, inputs, output);
-        tracing::info!("Added as node ({})", id.0);
+        let output_buffer_id = self.plan.add_node(expr.value_type, operation.clone(), inputs, storage_type);
+        tracing::info!("Added with output buffer ({})", output_buffer_id.0);
 
-        self.node_map.insert(key, id);
+        self.node_map.insert(key, output_buffer_id);
 
-        id
+        if let Operation::Input(id) = &operation {
+            self.plan.global_inputs.insert(*id, output_buffer_id);
+        }
+
+        output_buffer_id
     }
+
+    
 
     pub fn compile(
         &mut self,
         expressions: &[&dyn Expression],
-        equations: &[&dyn EquationDef]
+        equations: &[&dyn EquationDef],
+        boundary_conditions: &[Box<dyn BoundaryConditionDef>],
     ) -> ExecutionPlan {
         tracing::info!("Compiling {} expressions into execution plan...", expressions.len());
         for expr in expressions {
             let out = self.compile_expr_node(expr.get_inner());
-            self.graph.nodes.iter_mut()
-                .find(|n| n.id == out)
-                .map(|node| node.output_type = expr.get_output_type().clone());
+
+            self.plan.buffers.iter_mut()
+                .find(|(id, _)| **id == out)
+                .map(|(_, buffer)| buffer.storage_type = expr.get_storage_type().clone());
         }
-        tracing::info!("Compiling {} equations into execution plan...", expressions.len());
+        tracing::info!("Compiling {} equations into execution plan...", equations.len());
+        let mut required_boundary_conditions = Vec::new();
         for eq in equations {
-            let out = self.compile_expr_node(eq.get_rhs());
-            self.graph.add_node(
-                Operation::TimeIntegrator(eq.get_dependent_field(), eq.get_value_type()),
-                vec![out],
-                StorageType::Temporary
-            );
+            let rhs_in = self.compile_expr_node(eq.get_rhs());
+            match eq.get_lhs() {
+                EquationLhs::TimeDerivative { field_id } => {
+                    self.plan.add_node_fixed_output(
+                        *self.plan.global_inputs.get(field_id).expect("Could not find buffer for field id!"),
+                        Operation::TimeIntegrator(*field_id),
+                        vec![rhs_in]
+                    );
+                },
+
+                EquationLhs::DiffOperator { node, field_id } => {
+                    let output = *self.plan.global_inputs.get(field_id).expect("Could not find buffer for field id!");
+                    self.plan.add_node_fixed_output(
+                        output,
+                        Operation::SolvePDE(node.clone()),
+                        vec![rhs_in]
+                    );
+
+                    required_boundary_conditions.push((field_id, output));
+                },
+
+                EquationLhs::Assignment { field_id } => {
+                    let output = *self.plan.global_inputs.get(field_id).expect("Could not find buffer for field id!");
+                    self.plan.add_node_fixed_output(
+                        output,
+                        Operation::Assign,
+                        vec![rhs_in]
+                    );
+                },
+            }
         }
 
-        tracing::info!("All expression have been compiled successfully and the graph has been build. Proceeding with buffer allocation extraction.");
-        self.plan_execution()
+        tracing::info!("Compiling {} boundary conditions into execution plan...", boundary_conditions.len());
+        for bc in boundary_conditions {
+            let buffer = self.plan.global_inputs.get(&bc.get_id()).expect("Could not find buffer for field id!").clone();
+            self.plan.add_boundary_condition(&buffer, bc.clone());
+            tracing::info!("Added boundary condition for {}", buffer.0);
+        }
+
+        tracing::info!("All expression have been compiled successfully and the graph has been build.");
+        std::mem::take(&mut self.plan)
     }
 
-    fn plan_execution(&self) -> ExecutionPlan {
-        let mut buffers: Vec<BufferAllocation> = Vec::new();
-        let mut nodes: Vec<PlannedNode> = Vec::new();
-        let mut field_id_to_buffer = HashMap::new();
-        for (i, n) in self.graph.nodes.iter().enumerate() {
-            tracing::info!("Processing node ({}), {}th in order.", n.id.0, i);
-            let mut input_buffers = Vec::new();
-            for input in n.inputs.iter() {
-                let source = buffers.iter_mut()
-                    .find(|b| b.producer == *input)
-                    .expect(&format!("No producer {} found for node {}", input.0, n.id.0));
+    fn compile_unary(
+        &mut self,
+        name: &str,
+        operation: Operation,
+        input: &Arc<ExprNode>,
+    ) -> (Operation, Vec<BufferID>) {
+        let input_id = self.compile_expr_node(input);
 
-                source.last_use = i;
-                input_buffers.push(source.buffer_id);
-                tracing::info!("Found buffer allocation for input ({}) with buffer id ({}).", input.0, source.buffer_id.0);
-            }
-            if let Operation::TimeIntegrator(field_id, _) = n.operation {
-                nodes.push(PlannedNode {
-                    node_id: n.id,
-                    input_buffers,
-                    operation: n.operation.clone(),
-                    output_buffer: *field_id_to_buffer.get(&field_id).expect("Expected buffer to store"),
-                });
-                continue;
-            };
-            let buffer_id = BufferID::new();
-            buffers.push(BufferAllocation {
-                buffer_id: buffer_id,
-                producer: n.id,
-                value_type: n.operation.get_output_type(),
-                first_use: i,
-                last_use: i,
-                storage_type: n.output_type.clone(),
-            });
-            tracing::info!("Created new buffer allocation with buffer id ({}).", buffer_id.0);
+        tracing::info!(
+            "Found {} operation from node ({}).",
+            name,
+            input_id.0
+        );
 
-            nodes.push(PlannedNode {
-                node_id: n.id,
-                input_buffers,
-                operation: n.operation.clone(),
-                output_buffer: buffer_id
-            });
-
-            if let Operation::Input(field_id,_ ) = &n.operation {
-                field_id_to_buffer.insert(field_id, buffer_id);
-            }
-
-            tracing::info!("Node ({}) has been planned successfully.", n.id.0);
-        }
-
-        tracing::info!("Buffer allocation extraction completed. Returning with compiled execution plan.");
-        ExecutionPlan {
-            nodes,
-            buffers,
-        }
+        (operation, vec![input_id])
     }
 
-    pub fn print_graph(&self) {
-        self.graph.print();
+    fn compile_binary(
+        &mut self,
+        name: &str,
+        operation: Operation,
+        lhs: &Arc<ExprNode>,
+        rhs: &Arc<ExprNode>,
+    ) -> (Operation, Vec<BufferID>) {
+        let lhs_id = self.compile_expr_node(lhs);
+        let rhs_id = self.compile_expr_node(rhs);
+
+        tracing::info!(
+            "Found {} operation of nodes ({}) and ({}).",
+            name,
+            lhs_id.0,
+            rhs_id.0
+        );
+
+        (operation, vec![lhs_id, rhs_id])
     }
 }

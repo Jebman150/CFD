@@ -9,7 +9,7 @@ pub fn plot_scalar<P: AsRef<Path>>(
     path: P,
 ) -> Result<(), Box<dyn Error>> {
     if nx == 0 || ny == 0 || data.len() != nx * ny {
-        return Err("Invalid scalar dimensions or data length".into());
+        return Err(format!("Invalid scalar dimensions or data length (got {}, expected {})", data.len(), nx * ny).into());
     }
 
     if data.iter().any(|v| !v.is_finite()) {
@@ -19,12 +19,14 @@ pub fn plot_scalar<P: AsRef<Path>>(
     let min = data.iter().copied().fold(f32::INFINITY, f32::min);
     let max = data.iter().copied().fold(f32::NEG_INFINITY, f32::max);
 
-    let root = BitMapBackend::new(path.as_ref(), (900, 700))
+    let root = BitMapBackend::new(path.as_ref(), (1000, 700))
         .into_drawing_area();
+
+    let (plot_area, legend_area) = root.split_horizontally(850);
 
     root.fill(&WHITE)?;
 
-    let mut chart = ChartBuilder::on(&root)
+    let mut chart = ChartBuilder::on(&plot_area)
         .caption("Scalar Field", ("sans-serif", 25))
         .margin(20)
         .build_cartesian_2d(
@@ -50,7 +52,7 @@ pub fn plot_scalar<P: AsRef<Path>>(
 
             // Blue -> Cyan -> Green -> Yellow -> Red
             let color = HSLColor(
-                240.0 * (1.0 - t),
+                0.66 * (1.0 - t),
                 1.0,
                 0.5,
             );
@@ -66,6 +68,51 @@ pub fn plot_scalar<P: AsRef<Path>>(
             ))?;
         }
     }
+
+    // Draw magnitude colorbar.
+    let min_magnitude = data
+        .iter()
+        .copied()
+        .fold(f32::INFINITY, f32::min);
+
+    let max_magnitude = data
+        .iter()
+        .copied()
+        .fold(f32::NEG_INFINITY, f32::max);
+
+    let caption = format!(
+        "Mag: {:.2} - {:.2}",
+        min_magnitude,
+        max_magnitude
+    );
+
+    let legend_area = legend_area.margin(40, 20, 20, 20);
+
+    let mut legend = ChartBuilder::on(&legend_area)
+        .caption(caption, ("sans-serif", 18))
+        .build_cartesian_2d(
+            0.0..1.0,
+            0.0..max_magnitude as f64,
+        )?;
+
+    legend.configure_mesh()
+        .disable_x_axis()
+        .x_labels(0)
+        .y_desc("Magnitude")
+        .draw()?;
+
+    legend.draw_series(
+        (0..100).map(|i| {
+            let t = i as f64 / 100.0;
+            let y0 = t * max_magnitude as f64;
+            let y1 = (t + 0.01) * max_magnitude as f64;
+
+            Rectangle::new(
+                [(0.0, y0), (1.0, y1)],
+                HSLColor(0.66 * (1.0 - t), 1.0, 0.5).filled(),
+            )
+        })
+    )?;
 
     root.present()?;
 
@@ -156,7 +203,7 @@ pub fn plot_vector<P: AsRef<Path>>(
             };
 
             let color = HSLColor(
-                240.0 * (1.0 - t),
+                0.66 * (1.0 - t),
                 1.0,
                 0.5,
             );
@@ -175,7 +222,7 @@ pub fn plot_vector<P: AsRef<Path>>(
 
     // Scale arrows relative to the largest magnitude.
     let scale = if max_magnitude > 0.0 {
-        0.4 / max_magnitude as f64
+        0.8 / max_magnitude as f64
     } else {
         0.0
     };
@@ -200,17 +247,19 @@ pub fn plot_vector<P: AsRef<Path>>(
 
             let angle = dy.atan2(dx);
 
-            let left_angle = angle + 2.5;
-            let right_angle = angle - 2.5;
+            let arrow_angle = 25.0_f64.to_radians();
+
+            let left_angle = angle + std::f64::consts::PI - arrow_angle;
+            let right_angle = angle + std::f64::consts::PI + arrow_angle;
 
             let left = (
-                end_x - arrow_head * left_angle.cos(),
-                end_y - arrow_head * left_angle.sin(),
+                end_x + arrow_head * left_angle.cos(),
+                end_y + arrow_head * left_angle.sin(),
             );
 
             let right = (
-                end_x - arrow_head * right_angle.cos(),
-                end_y - arrow_head * right_angle.sin(),
+                end_x + arrow_head * right_angle.cos(),
+                end_y + arrow_head * right_angle.sin(),
             );
 
             chart.draw_series(std::iter::once(
@@ -219,14 +268,14 @@ pub fn plot_vector<P: AsRef<Path>>(
                         (start_x, start_y),
                         (end_x, end_y),
                     ],
-                    BLACK.stroke_width(2),
+                    BLACK.stroke_width(1),
                 )
             ))?;
 
             chart.draw_series(std::iter::once(
                 PathElement::new(
                     vec![left, (end_x, end_y), right],
-                    BLACK.stroke_width(2),
+                    BLACK.stroke_width(1),
                 )
             ))?;
         }
@@ -272,14 +321,12 @@ pub fn plot_vector<P: AsRef<Path>>(
 
             Rectangle::new(
                 [(0.0, y0), (1.0, y1)],
-                HSLColor(240.0 * (1.0 - t), 1.0, 0.5).filled(),
+                HSLColor(0.66 * (1.0 - t), 1.0, 0.5).filled(),
             )
         })
     )?;
 
     
-
-    root.present()?;
 
     root.present()?;
 

@@ -327,10 +327,12 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "bytemuck",
+ "dyn-clone",
  "egui",
  "egui-wgpu",
  "egui-winit",
  "gpu",
+ "paste",
  "plotters",
  "puffin",
  "puffin_http",
@@ -643,6 +645,12 @@ dependencies = [
  "winapi",
  "wio",
 ]
+
+[[package]]
+name = "dyn-clone"
+version = "1.0.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
 name = "ecolor"
@@ -2119,6 +2127,12 @@ dependencies = [
  "smallvec",
  "windows-link",
 ]
+
+[[package]]
+name = "paste"
+version = "1.0.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
 
 [[package]]
 name = "pathfinder_geometry"

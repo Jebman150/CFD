@@ -1,17 +1,27 @@
 use std::{marker::PhantomData, sync::Arc};
 
-use crate::maths::{datatypes::{FieldID, ValueType}, expressions::{ExprNode, Expression, Scalar, Vector}};
+use crate::maths::{datatypes::{FieldID, ValueType, typing::{Scalar, Vector}}, expressions::{Expr, ExprNode}, operators::OperatorNode};
 
 pub trait EquationDef {
     fn get_rhs(&self) -> &Arc<ExprNode>;
+    fn get_lhs(&self) -> &EquationLhs;
     fn get_value_type(&self) -> ValueType;
-    fn get_dependent_field(&self) -> FieldID;
 }
 
 pub struct Equation<T> {
-    dependent_field: FieldID,
+    lhs: EquationLhs,
     rhs: Arc<ExprNode>,
     _marker: PhantomData<T>
+}
+
+impl<T> Equation<T> {
+    pub fn new(lhs: EquationLhs, rhs: Arc<ExprNode>) -> Self {
+        Self {
+            lhs,
+            rhs,
+            _marker: PhantomData
+        }
+    }
 }
 
 impl EquationDef for Equation<Scalar> {
@@ -22,9 +32,9 @@ impl EquationDef for Equation<Scalar> {
     fn get_value_type(&self) -> ValueType {
         ValueType::Scalar
     }
-    
-    fn get_dependent_field(&self) -> FieldID {
-        self.dependent_field
+
+    fn get_lhs(&self) -> &EquationLhs {
+        &self.lhs
     }
 }
 
@@ -36,9 +46,25 @@ impl EquationDef for Equation<Vector> {
     fn get_value_type(&self) -> ValueType {
         ValueType::Vector
     }
-    
-    fn get_dependent_field(&self) -> FieldID {
-        self.dependent_field
+
+    fn get_lhs(&self) -> &EquationLhs {
+        &self.lhs
+    }
+}
+
+#[derive(Debug)]
+pub enum EquationLhs {
+    TimeDerivative {
+        field_id: FieldID,
+    },
+
+    DiffOperator {
+        field_id: FieldID,
+        node: Arc<OperatorNode>,
+    },
+
+    Assignment {
+        field_id: FieldID,
     }
 }
 
@@ -55,9 +81,9 @@ impl<T> TimeDerivative<T> {
         }
     }
 
-    pub fn equals(self, rhs: &dyn Expression) -> Equation<T> {
+    pub fn equals(self, rhs: Expr<T>) -> Equation<T> {
         Equation {
-            dependent_field: self.field_id,
+            lhs: EquationLhs::TimeDerivative { field_id: self.field_id },
             rhs: rhs.get_inner().clone(),
             _marker: PhantomData
         }

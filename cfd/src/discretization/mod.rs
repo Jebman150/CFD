@@ -1,19 +1,38 @@
+use anyhow::Result;
+use crate::{discretization::{discrete_plan::{DiscretePlan, DiscreteValue}, discrete_plan_builder::DiscretePlanBuilder, storage_layout::StorageLayout}, execution_planner::execution_plan::{ExecutionPlan, PlannedNode}, maths::datatypes::ValueType};
 
-use crate::{DiscretizationScheme, Grid, discretization::buffer_storage_layout::{BufferLayout, BufferStorageLayout, DiscretizedBuffer}, execution_planner::execution_plan::ExecutionPlan};
 
-pub mod buffer_storage_layout;
+pub mod storage_layout;
+pub mod discrete_plan;
+mod discrete_plan_builder;
 
-pub fn discretize_buffers(execution_plan: &ExecutionPlan, scheme: &DiscretizationScheme, grid: &Grid) -> BufferStorageLayout {
-    let mut buffers = Vec::new();
-    for b in execution_plan.buffers.iter() {
-        let layout = BufferLayout::from_type(b.value_type, scheme, grid);
-        buffers.push(DiscretizedBuffer {
-            buffer_id: b.buffer_id,
-            layout,
-        });
-    }
+pub mod staggered_grid;
 
-    BufferStorageLayout {
-        buffers
-    }
+pub trait Discretization: NumericalLowering + StorageLayoutGeneration {
+    fn discretize(
+        &self,
+        execution_plan: &ExecutionPlan
+    ) -> anyhow::Result<DiscretePlan>;
+}
+
+pub trait NumericalLowering {
+    fn represent_input(
+        &self,
+        value_type: ValueType,
+    ) -> Result<DiscreteValue>;
+
+    fn lower(
+        &self,
+        builder: &mut DiscretePlanBuilder,
+        node: PlannedNode,
+        inputs: &[DiscreteValue],
+        output_type: ValueType,
+    ) -> Result<Option<DiscreteValue>>;
+}
+
+pub trait StorageLayoutGeneration {
+    fn generate_storage_layout(
+        &self,
+        discrete_plan: &DiscretePlan,
+    ) -> StorageLayout;
 }

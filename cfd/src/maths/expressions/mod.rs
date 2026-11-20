@@ -1,15 +1,12 @@
 use std::{marker::PhantomData, sync::Arc};
 
-use crate::maths::datatypes::{FieldID, ValueType};
+use crate::maths::{datatypes::{FieldID, TensorType, ValueType}};
 
-#[derive(Debug)]
-pub struct Scalar;
-
-#[derive(Debug)]
-pub struct Vector;
+pub mod expr_ops;
+pub mod expr_diff;
 
 pub trait Expression {
-    fn get_output_type(&self) -> &StorageType;
+    fn get_storage_type(&self) -> &StorageType;
     fn get_inner(&self) -> &Arc<ExprNode>;
 }
 
@@ -21,11 +18,11 @@ pub enum StorageType {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Expr<T> {
     node: Arc<ExprNode>,
     output_type: StorageType,
-    _marker: PhantomData<T>,
+    _marker: PhantomData<T>
 }
 
 impl<T> Expr<T> {
@@ -51,14 +48,42 @@ impl<T> Expr<T> {
     }
 }
 
-#[derive(Debug)]
+impl<T: TensorType> Expr<T> {
+    pub fn from_kind(kind: ExprKind) -> Self {
+        Self::new(Arc::new(ExprNode::new::<T>(kind)))
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct ExprNode {
+    pub value_type: ValueType,
+    pub kind: ExprKind,
+}
+
+impl ExprNode {
+    pub fn new<T: TensorType>(kind: ExprKind) -> Self {
+        Self {
+            value_type: T::VALUE_TYPE,
+            kind
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
 #[allow(dead_code)]
-pub enum ExprNode {
-    Field(FieldID, ValueType, String),
+pub enum ExprKind {
+    Field(FieldID, String),
 
     Divergence(Arc<ExprNode>),
     Laplacian(Arc<ExprNode>),
-    Gradient(Arc<ExprNode>)
+    Gradient(Arc<ExprNode>),
+
+    Add(Arc<ExprNode>, Arc<ExprNode>),
+    Sub(Arc<ExprNode>, Arc<ExprNode>),
+    Mul(Arc<ExprNode>, Arc<ExprNode>),
+
+    Neg(Arc<ExprNode>),
+    Scale(Arc<ExprNode>, f32)
 }
 
 impl<T> Expression for Expr<T> {
@@ -66,17 +91,7 @@ impl<T> Expression for Expr<T> {
         &self.node
     }
 
-    fn get_output_type(&self) -> &StorageType {
+    fn get_storage_type(&self) -> &StorageType {
         &self.output_type
-    }
-}
-
-impl Expr<Scalar> {
-    pub fn laplacian(&self) -> Expr<Scalar> {
-        Expr::<Scalar>::new(Arc::new(ExprNode::Laplacian(self.node.clone())))
-    }
-
-    pub fn grad(&self) -> Expr<Vector> {
-        Expr::<Vector>::new(Arc::new(ExprNode::Gradient(self.node.clone())))
     }
 }

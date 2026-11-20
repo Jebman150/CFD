@@ -1,7 +1,7 @@
 
 use std::path::PathBuf;
 
-use crate::{Grid, discretization::{buffer_storage_layout::BufferStorageLayout, discretize_buffers}, execution_planner::{builder::GraphBuilder, execution_plan::ExecutionPlan}, simulation_definition::SimulationDefinition, simulation_program::{Session, cpu::CPUSession}, simulation_settings::{Device, DiscretizationScheme, Domain, SimulationSettings, TimeIntegrator}};
+use crate::{Grid, discretization::{Discretization, StorageLayoutGeneration, discrete_plan::DiscretePlan, staggered_grid::StaggeredGrid, storage_layout::StorageLayout}, execution_planner::{builder::GraphBuilder, execution_plan::{self, ExecutionPlan}}, finalization::compiled_plan::{CompiledPlan, compiler::PlanCompiler}, logging::Dottable, simulation_definition::SimulationDefinition, simulation_program::{Session, cpu::CPUSession}, simulation_settings::{Device, DiscretizationScheme, Domain, SimulationSettings, TimeIntegrator}};
 
 
 pub struct SimulationCompiler {
@@ -11,8 +11,10 @@ pub struct SimulationCompiler {
 
 impl SimulationCompiler {
     pub fn new() -> Self {
+        let settings: SimulationSettings = Default::default();
+
         Self {
-            settings: Default::default(),
+            settings,
             log_output: PathBuf::from("./")
         }
     }
@@ -48,13 +50,44 @@ impl SimulationCompiler {
 
         // TODO: Implement temporary buffer reuse
 
-        let storage_layout = self.create_buffer_discretization(&execution_plan)?;
+        let discretization = Box::new(match self.settings.discretization_scheme {
+            DiscretizationScheme::StaggeredGrid => StaggeredGrid::new(self.settings.grid.nx, self.settings.grid.ny),
+        });
+
+        let discrete_plan = discretization.discretize(&execution_plan)?;
+
+        if let Err(msg) = self.render_plan(&discrete_plan, "discrete_plan") {
+            tracing::warn!("{:?}", msg);
+        }
+
+        let storage_layout = discretization.generate_storage_layout(&discrete_plan);
+
+        let compiled_plan = self.finalize(&execution_plan, &discrete_plan, &storage_layout)?;
         
+        compiled_plan.memory.print();
+        let mut svg_path = self.log_output.clone();
+        svg_path.push("memory.svg");
+        let Some(svg_path_str) = svg_path.to_str() else {
+            anyhow::bail!("Could not draw memory plan to svg file {:?}", svg_path)
+        };
+        std::fs::write(
+            svg_path_str,
+            compiled_plan.memory.to_svg()
+        ).unwrap();
+
+        todo!();
+        
+        // TODO: Implement kernel fusion for GPU device
+
+        tracing::info!("Compilation process completed. Creating session.");
 
         match self.settings.device {
-            Device::CPU => {
-                Ok(Box::new(CPUSession::new(storage_layout, execution_plan, &self.settings)))
-            },
+            Device::CPU => Ok(Box::new(CPUSession::new(
+                &storage_layout,
+                &discrete_plan,
+                &execution_plan,
+                &self.settings
+            ))),
             Device::GPU => todo!()
         }
     }
@@ -63,24 +96,31 @@ impl SimulationCompiler {
         let mut graph_builder = GraphBuilder::new();
         let execution_plan = graph_builder.compile(
             &top_level_definition.get_expressions(),
-            &top_level_definition.get_equations()
+            &top_level_definition.get_equations(),
+            &top_level_definition.get_boundary_conditions()
         );
 
+        if let Err(msg) = self.render_plan(&execution_plan, "execution_plan") {
+            tracing::warn!("{:?}", msg);
+        }
+
+        Ok(execution_plan)
+    }
+
+    fn render_plan(&self, plan: &dyn Dottable, name: &str) -> anyhow::Result<()> {
         let mut dot_path = self.log_output.clone();
-        dot_path.push("execution_plan.dot");
+        dot_path.push(&format!("{}.dot", name));
         let Some(dot_path_str) = dot_path.to_str() else {
-            tracing::warn!("Could not write execution plan to dot file {:?}", dot_path);
-            return Ok(execution_plan);
+            anyhow::bail!("Could not write execution plan to dot file {:?}", dot_path)
         };
 
         let mut svg_path = dot_path.clone();
-        svg_path.set_file_name("execution_plan.svg");
+        svg_path.set_file_name(&format!("{}.svg", name));
         let Some(svg_path_str) = svg_path.to_str() else {
-            tracing::warn!("Could not draw execution plan to svg file {:?}", svg_path);
-            return Ok(execution_plan);
+            anyhow::bail!("Could not draw execution plan to svg file {:?}", svg_path)
         };
 
-        execution_plan.to_dot(dot_path_str);
+        plan.to_dot(dot_path_str);
         std::process::Command::new("dot")
             .args([
                 "-Tsvg",
@@ -91,10 +131,11 @@ impl SimulationCompiler {
             .status()
             .expect("Failed to execute Graphviz");
 
-        Ok(execution_plan)
+        Ok(())
     }
 
-    fn create_buffer_discretization(&self, execution_plan: &ExecutionPlan) -> anyhow::Result<BufferStorageLayout> {
-        Ok(discretize_buffers(execution_plan, &self.settings.discretization_scheme, &self.settings.grid))
+    fn finalize(&self, execution_plan: &ExecutionPlan, discrete_plan: &DiscretePlan, storage_layout: &StorageLayout) -> anyhow::Result<CompiledPlan> {
+        let compiler = PlanCompiler::new(execution_plan, discrete_plan, storage_layout, &self.settings);
+        compiler.compile()
     }
 }

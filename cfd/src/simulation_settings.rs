@@ -1,4 +1,5 @@
-use crate::discretization::buffer_storage_layout::Axis;
+use crate::discretization::discrete_plan::Axis;
+
 
 
 #[derive(Debug, Clone)]

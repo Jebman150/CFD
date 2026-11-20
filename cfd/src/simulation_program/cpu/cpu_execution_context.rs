@@ -1,28 +1,30 @@
 use std::collections::HashMap;
 
-use crate::{Domain, discretization::buffer_storage_layout::{BufferLayout, BufferStorageLayout, DiscretizedBuffer}, execution_planner::execution_plan::{BufferID, ExecutionPlan}, maths::{datatypes::FieldID, expressions::StorageType}};
+use crate::{discretization::{discrete_plan::{DiscreteBuffer, DiscretePlan}, storage_layout::StorageLayout}, execution_planner::execution_plan::{BufferID, ExecutionPlan}, maths::{boundary_conditions::BoundaryConditionDef, expressions::StorageType}};
 
 
 
 #[derive(Debug, Clone)]
-pub enum FieldData {
-    Scalar(Vec<f32>),
-    Vector([Vec<f32>; 2]),
+pub struct FieldData {
+    pub dimensions: Vec<[usize; 2]>,
+    pub components: Vec<Vec<f32>>,
 }
 
 
 pub struct CPUExecutionContext {
     buffers: HashMap<BufferID, FieldData>,
+    boundary_conditions: HashMap<BufferID, Box<dyn BoundaryConditionDef>>,
 
     label_bindings: HashMap<String, BufferID>,
 }
 
 impl CPUExecutionContext {
-    pub fn compile(layout: BufferStorageLayout, plan: ExecutionPlan) -> Self {
-        let buffers = layout.buffers.iter().map(|b| (b.buffer_id, Self::create_buffer(&b))).collect();
+    pub fn compile(layout: &StorageLayout, plan: &DiscretePlan, execution_plan: &ExecutionPlan) -> Self {
+        tracing::info!("Instantiating buffers");
+        let buffers = plan.buffers.values().map(|b| (b.id, Self::create_buffer(layout, &b))).collect();
 
         let mut label_bindings = HashMap::new();
-        for b in plan.buffers.iter() {
+        for b in execution_plan.buffers.values() {
             let StorageType::Persistent { label } = &b.storage_type else {
                 continue;
             };
@@ -30,29 +32,30 @@ impl CPUExecutionContext {
             label_bindings.insert(label.clone(), b.buffer_id);
         }
 
+        tracing::info!("Context successfully created");
+
         Self {
             buffers,
-            label_bindings
+            label_bindings,
+            boundary_conditions: execution_plan.boundary_conditions.clone()
         }
     }
 
-    fn create_buffer(buffer: &DiscretizedBuffer) -> FieldData {
-        match &buffer.layout {
-            BufferLayout::Scalar { meta } => FieldData::Scalar(Self::init_field(&meta.shape)),
-            BufferLayout::Vector { components } => {
-                let comp_0 = Self::init_field(&components[0].shape);
-                let comp_1 = Self::init_field(&components[1].shape);
-                FieldData::Vector([
-                    comp_0,
-                    comp_1
-                ])
-            },
+    fn create_buffer(layout: &StorageLayout, buffer: &DiscreteBuffer) -> FieldData {
+        FieldData {
+            dimensions: buffer.representation.components.iter()
+                .map(|comp| {
+                    let layout = layout.dof_space_layouts.get(comp).expect("No space layout found");
+                    layout.dimensions
+                })
+                .collect(),
+            components: buffer.representation.components.iter()
+                .map(|comp| {
+                    let layout = layout.dof_space_layouts.get(comp).expect("No space layout found");
+                    vec![0.0; layout.element_count]
+                })
+                .collect()
         }
-    }
-
-    fn init_field(shape: &[usize; 2]) -> Vec<f32> {
-        let total = shape[0] * shape[1];
-        vec![0.0; total]
     }
 
     pub fn get_buffer_id(&self, label: String) -> BufferID {
@@ -74,5 +77,16 @@ impl CPUExecutionContext {
             panic!("Could not find buffer for id {}", buffer_id.0);
         };
         buffer
+    }
+
+    pub fn get_boundary_conditions(&self, buffer_id: &BufferID) -> Option<&Box<dyn BoundaryConditionDef>> {
+        self.boundary_conditions.get(buffer_id) /*{
+            Some(bc) => bc,
+            None => {
+                tracing::error!("Could not find boundary condition for buffer ({})", buffer_id.0);
+                tracing::info!("Available boundary conditions in the context: {:?}", self.boundary_conditions.keys().map(|k| k.0).collect::<Vec<usize>>());
+                panic!("Invalid boundary conditions!");
+            }
+        }*/
     }
 }
