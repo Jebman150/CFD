@@ -1,42 +1,28 @@
 
+mod mesh;
+mod fields;
+mod boundary_conditions;
+mod fv_implicit;
+mod solver;
+mod backend;
+mod simulation;
 
-mod maths;
-mod execution_planner;
-mod discretization;
-mod finalization;
+pub use mesh::Mesh;
+pub use solver::{SolverConfig, LinearSolver, conjugate_gradient::ConjugateGradient, pcg::PCG, preconditioner::Preconditioner, preconditioner::jacobi::JacobiPreconditioner};
+pub use simulation::Simulation;
+pub use boundary_conditions::Condition;
+pub use backend::cpu::CPUBackend;
 
-mod simulation_settings;
-mod simulation_definition;
-mod simulation_compiler;
-mod simulation_program;
+pub use fields::CellLocation;
+pub use fields::FaceLocation;
 
-mod logging;
+pub use fields::FieldInstance;
 
 
-pub use simulation_compiler::SimulationCompiler;
-
-pub use simulation_definition::SimulationDefinition;
-pub use simulation_settings::*;
-
-pub use maths::datatypes::field::ScalarField;
-pub use maths::datatypes::field::VectorField;
-pub use maths::datatypes::field::MatrixField;
-pub use maths::boundary_conditions::Boundary;
-
+/// Macro for SMatrix::<f32, 1, 1>::new(val)
 #[macro_export]
-macro_rules! global_id {
-    ($name:ident) => {
-        paste::paste! {
-            static [<$name:upper>]: AtomicU64 = AtomicU64::new(1);
-
-            #[derive(Debug, PartialEq, Eq, Clone, Copy, Hash)]
-            pub struct $name(pub usize);
-
-            impl $name {
-                pub fn new() -> Self {
-                    Self([<$name:upper>].fetch_add(1, Ordering::Relaxed) as usize)
-                }
-            }
-        }
+macro_rules! scalar {
+    ($val:expr) => {
+        SMatrix::<f32, 1, 1>::new($val)
     };
 }

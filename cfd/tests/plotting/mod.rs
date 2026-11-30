@@ -120,7 +120,7 @@ pub fn plot_scalar<P: AsRef<Path>>(
 }
 
 pub fn plot_vector<P: AsRef<Path>>(
-    data: &[Vec<f32>; 2],
+    data: &Vec<[f32; 2]>,
     nx: usize,
     ny: usize,
     path: P,
@@ -132,12 +132,8 @@ pub fn plot_vector<P: AsRef<Path>>(
         return Err("Grid dimensions must be nonzero".into());
     }
 
-    if data[0].len() != (nx + 1) * ny {
-        return Err("Invalid U component dimensions".into());
-    }
-
-    if data[1].len() != nx * (ny + 1) {
-        return Err("Invalid V component dimensions".into());
+    if data.len() != nx * ny {
+        return Err("Invalid dimensions".into());
     }
 
     if data.iter().flatten().any(|v| !v.is_finite()) {
@@ -150,11 +146,11 @@ pub fn plot_vector<P: AsRef<Path>>(
     // Interpolate face-centered values to cell centers.
     for y in 0..ny {
         for x in 0..nx {
-            let u_left = data[0][y * (nx + 1) + x];
-            let u_right = data[0][y * (nx + 1) + x + 1];
+            let u_left = data[y * (nx + 1) + x][0];
+            let u_right = data[y * (nx + 1) + x + 1][0];
 
-            let v_bottom = data[1][y * nx + x];
-            let v_top = data[1][(y + 1) * nx + x];
+            let v_bottom = data[y * nx + x][1];
+            let v_top = data[(y + 1) * nx + x][1];
 
             let u = (u_left + u_right) * 0.5;
             let v = (v_bottom + v_top) * 0.5;

@@ -5,6 +5,8 @@ edition = "2024"
 
 [dependencies]
 gpu = { path = "../gpu" }
+math = { path = "math" }
+unique_id = { path = "unique_id" }
 serde = { version = "1", features = ["derive"] }
 toml = "1.1.8"
 anyhow = "1.0"
@@ -24,6 +26,7 @@ egui-wgpu = "0.37.0"
 plotters = "0.3.7"
 dyn-clone = "1.0.20"
 paste = "1.0.15"
+nalgebra = { version = "0.35.0" }
 
 [dev-dependencies]
 rstest = "0.28.0"
