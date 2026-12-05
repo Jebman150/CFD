@@ -1,3 +1,0 @@
-algorithm = "CGSolver"
-tolerance = 0.01
-maxit = 100

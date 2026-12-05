@@ -32,3 +32,9 @@ nalgebra = { version = "0.35.0" }
 rstest = "0.28.0"
 rand = "0.10.3"
 rand_chacha = "0.10.0"
+function_name = "0.3.0"
+criterion = "0.8.2"
+
+[[bench]]
+name = "cpu_benchmark"
+harness = false

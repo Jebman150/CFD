@@ -5,8 +5,12 @@ use math::*;
 
 mod plotting;
 
+mod common;
 mod assertions;
 mod testing;
+
+mod operations;
+mod solver;
 
 #[rstest]
 fn test_field_creation_cpu() {
@@ -68,4 +72,3 @@ fn test_field_operation_cpu() {
     
     assert!(output.storage.get_values().iter().all(|v| *v.as_slice() == [11.0]));
 }
-

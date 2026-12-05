@@ -1,30 +1,40 @@
-use crate::{Mesh, Preconditioner, backend::Backend, fv_implicit::FvMatrix};
+use crate::{BlockEllMatrix, Preconditioner, backend::Backend};
 
 pub mod conjugate_gradient;
+pub mod bicgstab;
 pub mod pcg;
 pub mod preconditioner;
 
-pub trait LinearSolver<B: Backend, T>
+pub trait LinearSolver<B: Backend, T, const TD: usize>
 where
     Self: Sized,
 {
-    fn solve<const D: usize>(
+    fn solve(
         &self,
         backend: &B,
-        mesh: &Mesh<D>,
-        matrix: &FvMatrix<B>,
+        matrix: &BlockEllMatrix<B, TD>,
         x: &mut B::Storage<T>,
     ) -> anyhow::Result<SolveReport>;
 }
 
-pub trait PreconditionedLinearSolver<B: Backend, T, P: Preconditioner<B, T>>: LinearSolver<B, T> {
-    fn prepare_precon(&mut self, backend: &B, matrix: &FvMatrix<B>) -> anyhow::Result<()>;
+pub trait PreconditionedLinearSolver<B: Backend, T, const TD: usize, P: Preconditioner<B, T, TD>>: LinearSolver<B, T, TD> {
+    fn prepare_precon(&mut self, backend: &B, matrix: &BlockEllMatrix<B, TD>) -> anyhow::Result<()>;
 }
 
 pub struct SolverConfig {
     pub max_iterations: usize,
     pub relative_tolerance: f32,
     pub absolute_tolerance: f32,
+}
+
+impl Default for SolverConfig {
+    fn default() -> Self {
+        Self {
+            max_iterations: 1000,
+            relative_tolerance: 1e-4,
+            absolute_tolerance: 1e-4
+        }
+    }
 }
 
 pub struct SolveReport {

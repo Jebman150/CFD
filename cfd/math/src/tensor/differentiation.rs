@@ -1,4 +1,4 @@
-use crate::{Tensor, spaces::{Dim, Space}};
+use crate::{R1, Tensor, spaces::{Dim, Space}};
 
 pub trait HasGradient<Domain: Space> {
     type Output;
@@ -24,6 +24,11 @@ impl<N, Domain: Space> HasGradient<Domain> for Tensor<1, N> {
 
 // Vector -> Scalar
 impl<N, Domain: Space> HasDivergence<Domain> for Tensor<1, N> {
+    type Output = Tensor<0, Dim<1>>;
+}
+
+// Scalar -> Scalar in R1
+impl HasDivergence<R1> for Tensor<0, Dim<1>> {
     type Output = Tensor<0, Dim<1>>;
 }
 

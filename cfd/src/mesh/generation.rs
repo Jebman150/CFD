@@ -20,7 +20,7 @@ impl Mesh<1> {
             .collect();
 
         let mut cells: Vec<Cell<1>> = (0..cell_centers.len()).map(|_| Cell::new()).collect();
-        let cell_indices = cells.iter().enumerate().map(|(i, c)| (c.id, i)).collect();
+        let cell_indices: HashMap<CellID, usize> = cells.iter().enumerate().map(|(i, c)| (c.id, i)).collect();
 
         let cell_geometries: Vec<CellGeometry<1>> = cell_centers.iter()
             .map(|center| 
@@ -97,6 +97,25 @@ impl Mesh<1> {
         patch_indices.insert(right_patch.id, boundary_patches.len());
         boundary_patches.push(right_patch);
 
+        let mut ghost_cells = Vec::new();
+        let mut ghost_cell_indices = HashMap::new();
+        for patch in boundary_patches.iter() {
+            for face in patch.faces.iter() {
+                let face_idx = *face_indices.get(face).unwrap();
+                let owner_idx = *cell_indices.get(&faces[face_idx].owner).unwrap();
+
+                let face_center = face_geometries[face_idx].center;
+                let owner_center = cell_geometries[owner_idx].center;
+
+                ghost_cell_indices.insert(*face, ghost_cells.len());
+                ghost_cells.push(GhostCellGeometry {
+                    owner_cell: owner_idx,
+                    face_cell: face_idx,
+                    center: 2.0 * face_center - owner_center,
+                });
+            }
+        }
+
         Self {
             points,
             faces,
@@ -104,10 +123,12 @@ impl Mesh<1> {
 
             cell_geometries,
             face_geometries,
+            ghost_cells,
 
             cell_indices,
             face_indices,
             point_indices,
+            ghost_cell_indices,
             patch_indices,
 
             boundary_patches
@@ -165,7 +186,7 @@ impl Mesh<2> {
             .map(|_| Cell::new())
             .collect();
 
-        let cell_indices = cells
+        let cell_indices: HashMap<CellID, usize> = cells
             .iter()
             .enumerate()
             .map(|(i, c)| (c.id, i))
@@ -334,6 +355,29 @@ impl Mesh<2> {
         ];
 
         // -------------------------------------------------
+        // Generate ghost cells
+        // -------------------------------------------------
+
+        let mut ghost_cells = Vec::new();
+        let mut ghost_cell_indices = HashMap::new();
+        for patch in boundary_patches.iter() {
+            for face in patch.faces.iter() {
+                let face_idx = *face_indices.get(face).unwrap();
+                let owner_idx = *cell_indices.get(&faces[face_idx].owner).unwrap();
+
+                let face_center = face_geometries[face_idx].center;
+                let owner_center = cell_geometries[owner_idx].center;
+
+                ghost_cell_indices.insert(*face, ghost_cells.len());
+                ghost_cells.push(GhostCellGeometry {
+                    owner_cell: owner_idx,
+                    face_cell: face_idx,
+                    center: 2.0 * face_center - owner_center,
+                });
+            }
+        }
+
+        // -------------------------------------------------
         // Construct mesh
         // -------------------------------------------------
 
@@ -344,10 +388,12 @@ impl Mesh<2> {
 
             cell_geometries,
             face_geometries,
+            ghost_cells,
 
             cell_indices,
             face_indices,
             point_indices,
+            ghost_cell_indices,
             patch_indices,
 
             boundary_patches,

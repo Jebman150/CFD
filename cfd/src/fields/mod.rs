@@ -1,8 +1,10 @@
-use std::marker::PhantomData;
+use std::{marker::PhantomData};
 
 use math::{Dim, Field, Space, TensorValue};
 
-use crate::{backend::Backend, boundary_conditions::BoundaryConditions};
+use crate::{backend::Backend, fields::boundary::BoundaryConditions};
+
+pub mod boundary;
 
 pub enum LocationMarker {
     Cell,
@@ -34,6 +36,9 @@ where
     pub field: Field<S, T, SID>,
     pub storage: B::Storage<T::Storage>,
     pub boundary_conditions: BoundaryConditions<D, T::Storage>,
+    pub patch_types: Option<B::Storage<u8>>,
+    // TODO: Check dirty ghost values
+    pub ghost_cells: Option<B::Storage<T::Storage>>,
     _location: PhantomData<A>,
 }
 
@@ -49,7 +54,17 @@ where
             field,
             storage,
             boundary_conditions: BoundaryConditions::none(),
+            patch_types: None,
+            ghost_cells: None,
             _location: PhantomData
         }
+    }
+
+    pub fn get_ghost_cells(&self) -> &B::Storage<T::Storage> {
+        self.ghost_cells.as_ref().expect(&format!("No boundary cells found for field {}", self.field.name))
+    }
+
+    pub fn get_patch_types(&self) -> &B::Storage<u8> {
+        self.patch_types.as_ref().expect(&format!("No boundary condition found for field {}", self.field.name))
     }
 }

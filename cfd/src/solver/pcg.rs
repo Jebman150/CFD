@@ -3,18 +3,18 @@ use std::marker::PhantomData;
 use anyhow::Ok;
 use nalgebra::SMatrix;
 
-use crate::{LinearSolver, backend::Backend, fv_implicit::FvMatrix, solver::{PreconditionedLinearSolver, SolverConfig, preconditioner::Preconditioner}};
+use crate::{BlockEllMatrix, LinearSolver, backend::Backend, solver::{PreconditionedLinearSolver, SolverConfig, preconditioner::Preconditioner}};
 
 
 
-pub struct PCG<B: Backend, P: Preconditioner<B, SMatrix<f32, 1, 1>>> {
+pub struct PCG<B: Backend, const TD: usize, P: Preconditioner<B, SMatrix<f32, TD, 1>, TD>> {
     pub config: SolverConfig,
     pub preconditioner: P,
     precon_state: Option<P::State>,
     _marker: PhantomData<B>
 }
 
-impl<B: Backend, P: Preconditioner<B, SMatrix<f32, 1, 1>>> PCG<B, P> {
+impl<B: Backend, const TD: usize, P: Preconditioner<B, SMatrix<f32, TD, 1>, TD>> PCG<B, TD, P> {
     pub fn new(config: SolverConfig) -> Self {
         Self {
             config,
@@ -25,44 +25,43 @@ impl<B: Backend, P: Preconditioner<B, SMatrix<f32, 1, 1>>> PCG<B, P> {
     }
 }
 
-impl<B: Backend, P: Preconditioner<B, SMatrix<f32, 1, 1>>> PreconditionedLinearSolver<B, SMatrix<f32, 1, 1>, P> for PCG<B, P> {
-    fn prepare_precon(&mut self, backend: &B, matrix: &FvMatrix<B>) -> anyhow::Result<()> {
+impl<B: Backend, const TD: usize, P: Preconditioner<B, SMatrix<f32, TD, 1>, TD>> PreconditionedLinearSolver<B, SMatrix<f32, TD, 1>, TD, P> for PCG<B, TD, P> {
+    fn prepare_precon(&mut self, backend: &B, matrix: &BlockEllMatrix<B, TD>) -> anyhow::Result<()> {
         self.precon_state = Some(self.preconditioner.prepare(backend, matrix)?);
         Ok(())
     }
 }
 
-impl<B: Backend, P: Preconditioner<B, SMatrix<f32, 1, 1>>> LinearSolver<B, SMatrix<f32, 1, 1>> for PCG<B, P> {
-    fn solve<const D: usize>(
+impl<B: Backend, const TD: usize, P: Preconditioner<B, SMatrix<f32, TD, 1>, TD>> LinearSolver<B, SMatrix<f32, TD, 1>, TD> for PCG<B, TD, P> {
+    fn solve(
         &self,
         backend: &B,
-        mesh: &crate::Mesh<D>,
-        matrix: &crate::fv_implicit::FvMatrix<B>,
-        x: &mut <B as crate::backend::Backend>::Storage<SMatrix<f32, 1, 1>>,
+        matrix: &crate::fv_implicit::BlockEllMatrix<B, TD>,
+        x: &mut B::Storage<SMatrix<f32, TD, 1>>,
     ) -> anyhow::Result<super::SolveReport> {
         let Some(prec_state) = &self.precon_state else {
             anyhow::bail!("PCG failure: Preconditioner not prepared for matrix!");
         };
 
-        let mut r = backend.allocate_like(&matrix.source);
-        let mut z = backend.allocate_like(&matrix.source);
-        let mut p = backend.allocate_like(&matrix.source);
-        let mut ap = backend.allocate_like(&matrix.source);
+        let mut r = backend.allocate_with_like(&matrix.source, SMatrix::zeros());
+        let mut z = backend.allocate_with_like(&matrix.source, SMatrix::zeros());
+        let mut p = backend.allocate_with_like(&matrix.source, SMatrix::zeros());
+        let mut ap = backend.allocate_with_like(&matrix.source, SMatrix::zeros());
 
         // let mut rr = backend.allocate_var::<f32>();
         // let mut pap = backend.allocate_var::<f32>();
         // let mut alpha = backend.allocate_var::<f32>();
         // let mut beta = backend.allocate_var::<f32>();
 
-        backend.matvec(mesh, matrix, x, &mut ap)?;
+        backend.matvec(matrix, x, &mut ap)?;
         backend.copy(&matrix.source, &mut r);
         backend.axpy(&mut r, &ap, &-1.0);
         self.preconditioner.apply(backend, prec_state, &r, &mut z)?;
 
         backend.copy(&z, &mut p);
 
-        let mut rz = backend.dot(&r, &z)?.to_scalar();
-        let rr = backend.dot(&r, &r)?.to_scalar();
+        let mut rz = backend.dot(&r, &z)?;
+        let rr = backend.dot(&r, &r)?;
         let initial_residual = rr.sqrt();
         let mut final_residual = f32::MAX;
 
@@ -78,8 +77,8 @@ impl<B: Backend, P: Preconditioner<B, SMatrix<f32, 1, 1>>> LinearSolver<B, SMatr
         }
 
         for i in 0..self.config.max_iterations {
-            backend.matvec(mesh, matrix, &p, &mut ap)?;
-            let pap = backend.dot(&p, &ap)?.to_scalar();
+            backend.matvec(matrix, &p, &mut ap)?;
+            let pap = backend.dot(&p, &ap)?;
 
             anyhow::ensure!(
                 pap.is_finite() && pap > 0.0,
@@ -94,9 +93,9 @@ impl<B: Backend, P: Preconditioner<B, SMatrix<f32, 1, 1>>> LinearSolver<B, SMatr
 
             self.preconditioner.apply(backend, prec_state, &r, &mut z)?;
 
-            let rz_new = backend.dot(&r, &z)?.to_scalar();
+            let rz_new = backend.dot(&r, &z)?;
 
-            final_residual = backend.dot(&r, &r)?.to_scalar().sqrt();
+            final_residual = backend.dot(&r, &r)?.sqrt();
 
             anyhow::ensure!(
                 final_residual.is_finite(),

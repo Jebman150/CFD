@@ -8,6 +8,11 @@ pub fn plot_scalar<P: AsRef<Path>>(
     ny: usize,
     path: P,
 ) -> Result<(), Box<dyn Error>> {
+    let path = path.as_ref();
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+
     if nx == 0 || ny == 0 || data.len() != nx * ny {
         return Err(format!("Invalid scalar dimensions or data length (got {}, expected {})", data.len(), nx * ny).into());
     }
@@ -19,7 +24,7 @@ pub fn plot_scalar<P: AsRef<Path>>(
     let min = data.iter().copied().fold(f32::INFINITY, f32::min);
     let max = data.iter().copied().fold(f32::NEG_INFINITY, f32::max);
 
-    let root = BitMapBackend::new(path.as_ref(), (1000, 700))
+    let root = BitMapBackend::new(path, (1000, 700))
         .into_drawing_area();
 
     let (plot_area, legend_area) = root.split_horizontally(850);
@@ -42,7 +47,7 @@ pub fn plot_scalar<P: AsRef<Path>>(
 
     for y in 0..ny {
         for x in 0..nx {
-            let value = data[y * nx + x];
+            let value = data[(ny - y - 1) * nx + x];
 
             let t = if max > min {
                 ((value - min) / (max - min)) as f64
@@ -125,6 +130,11 @@ pub fn plot_vector<P: AsRef<Path>>(
     ny: usize,
     path: P,
 ) -> Result<(), Box<dyn Error>> {
+    let path = path.as_ref();
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+
     // U: (nx + 1, ny)
     // V: (nx, ny + 1)
 
@@ -146,14 +156,14 @@ pub fn plot_vector<P: AsRef<Path>>(
     // Interpolate face-centered values to cell centers.
     for y in 0..ny {
         for x in 0..nx {
-            let u_left = data[y * (nx + 1) + x][0];
-            let u_right = data[y * (nx + 1) + x + 1][0];
+            //let u_left = data[y * (nx + 1) + x][0];
+            //let u_right = data[y * (nx + 1) + x + 1][0];
 
-            let v_bottom = data[y * nx + x][1];
-            let v_top = data[(y + 1) * nx + x][1];
+            //let v_bottom = data[y * nx + x][1];
+            //let v_top = data[(y + 1) * nx + x][1];
 
-            let u = (u_left + u_right) * 0.5;
-            let v = (v_bottom + v_top) * 0.5;
+            let u = data[y * nx + x][0];//(u_left + u_right) * 0.5;
+            let v = data[y * nx + x][1];//(v_bottom + v_top) * 0.5;
 
             vectors.push((u, v));
             magnitudes.push(u.hypot(v));
@@ -165,7 +175,7 @@ pub fn plot_vector<P: AsRef<Path>>(
         .copied()
         .fold(0.0_f32, f32::max);
 
-    let root = BitMapBackend::new(path.as_ref(), (1000, 700))
+    let root = BitMapBackend::new(path, (1000, 700))
         .into_drawing_area();
 
     root.fill(&WHITE)?;

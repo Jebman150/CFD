@@ -3,8 +3,10 @@ mod mesh;
 mod topology;
 mod geometry;
 mod generation;
+mod packed_mesh;
 
 pub use mesh::Mesh;
+pub use packed_mesh::*;
 pub use topology::PatchID;
 
 #[cfg(test)]

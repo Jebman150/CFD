@@ -13,3 +13,10 @@ pub struct FaceGeometry<const D: usize> {
     pub area: f32,
     pub normal: SVector<f32, D>,
 }
+
+#[derive(Clone, Debug)]
+pub struct GhostCellGeometry<const D: usize> {
+    pub owner_cell: usize,
+    pub face_cell: usize,
+    pub center: SVector<f32, D>,
+}

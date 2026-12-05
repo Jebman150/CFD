@@ -1,10 +1,10 @@
-use crate::{backend::Backend, fv_implicit::FvMatrix};
+use crate::{BlockEllMatrix, backend::Backend};
 
 
 
 pub mod jacobi;
 
-pub trait Preconditioner<B: Backend, T> {
+pub trait Preconditioner<B: Backend, T, const TD: usize> {
     type State;
 
     fn new() -> Self;
@@ -12,7 +12,7 @@ pub trait Preconditioner<B: Backend, T> {
     fn prepare(
         &self,
         backend: &B,
-        matrix: &FvMatrix<B>,
+        matrix: &BlockEllMatrix<B, TD>,
     ) -> anyhow::Result<Self::State>;
 
     fn apply(
